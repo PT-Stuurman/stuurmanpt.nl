@@ -1,0 +1,167 @@
+/**
+ * All website copy and every placeholder in one place.
+ * Copy comes word for word from context/03-copy-deck.md.
+ * Anything marked PLACEHOLDER needs real data from jaap before launch.
+ */
+
+export const contact = {
+  email: 'hallo@stuurmanpt.nl',
+  /** PLACEHOLDER: real phone number. */
+  phoneDisplay: '+31 6 00 00 00 00',
+  /** PLACEHOLDER: real whatsapp number, digits only with country code, no +. */
+  whatsapp: '31600000000',
+  instagram: '@stuurmanpt',
+  instagramUrl: 'https://www.instagram.com/stuurmanpt',
+  /** PLACEHOLDER: real kvk number. */
+  kvk: '00000000',
+  /** PLACEHOLDER: real studio address. */
+  studio: 'amsterdam west',
+}
+
+export type PlanGroup = 'programme' | 'single' | 'alongside'
+export type IntakePlan = '1-on-1' | 'duo' | '12 week plan' | 'online' | 'not sure yet'
+
+export type Plan = {
+  id: string
+  name: string
+  /** PLACEHOLDER prices. */
+  price: string
+  priceNote: string
+  sub: string
+  bullets: string[]
+  group: PlanGroup
+  tag: string
+  featured?: boolean
+  intake: IntakePlan
+}
+
+export const plans: Plan[] = [
+  {
+    id: '12-week-plan',
+    name: '12 week plan',
+    price: '€ 995',
+    priceNote: 'one-off',
+    sub: '12 sessions, one a week',
+    bullets: ['12 sessions, one a week', 'a plan for the days in between', 'assessment in week 1, 6 and 12'],
+    group: 'programme',
+    tag: 'most chosen · programme',
+    featured: true,
+    intake: '12 week plan',
+  },
+  {
+    id: '1-on-1-session',
+    name: '1-on-1 session',
+    price: '€ 85',
+    priceNote: 'per session',
+    sub: '60 minutes, just you and jaap',
+    bullets: ['60 minutes, just you and jaap', 'programme built on your goal', 'single session, no subscription'],
+    group: 'single',
+    tag: '01 · strength',
+    intake: '1-on-1',
+  },
+  {
+    id: '10-session-pass',
+    name: '10-session pass',
+    price: '€ 750',
+    priceNote: '€ 75 per session',
+    sub: '€ 75 per session, valid 4 months',
+    bullets: ['10 sessions of 60 minutes', 'valid for 4 months', 'free intake and assessment', 'share it with a regular training buddy'],
+    group: 'single',
+    tag: '02 · strength',
+    intake: '1-on-1',
+  },
+  {
+    id: 'mobility-check',
+    name: 'mobility check',
+    price: '€ 65',
+    priceNote: '45 minutes',
+    sub: 'hips, back and shoulders assessed',
+    bullets: ['45 minutes', 'movement scan from hip to shoulder', '3 exercises for home', 'advice on your next step'],
+    group: 'alongside',
+    tag: '03 · mobility',
+    intake: 'not sure yet',
+  },
+  {
+    id: 'duo-training',
+    name: 'duo training',
+    price: '€ 110',
+    priceNote: 'per session (€ 55 each)',
+    sub: 'with a partner or friend',
+    bullets: ['two people, one coach', '60 minutes at your level', 'great with a partner or colleague'],
+    group: 'single',
+    tag: '04 · together',
+    intake: 'duo',
+  },
+  {
+    id: 'online-coaching',
+    name: 'online coaching',
+    price: '€ 149',
+    priceNote: 'per month',
+    sub: 'plan and check-ins remotely',
+    bullets: ['plan in the app', 'weekly check-in via whatsapp', 'video feedback on your technique'],
+    group: 'alongside',
+    tag: '05 · online',
+    intake: 'online',
+  },
+]
+
+export const planFilters: { id: 'all' | PlanGroup; label: string }[] = [
+  { id: 'all', label: 'all' },
+  { id: 'programme', label: 'programme' },
+  { id: 'single', label: 'single sessions' },
+  { id: 'alongside', label: 'alongside your training' },
+]
+
+export const copy = {
+  hero: {
+    headline: 'stronger than you think',
+    eyebrow: ['what is', 'stuurman'],
+    line: 'personal training in amsterdam west. strength and mobility, one on one, in a plan that grows with you.',
+    side: 'every rep counts. every week a step stronger than the last. that is the plan.',
+  },
+  mission: {
+    eyebrow: ['our mission', ''],
+    headline: 'small reps for big steps in your life.',
+    line: 'making you strong for real life: the stairs, the bags, your back. with a plan, patience and real attention.',
+  },
+  plans: {
+    eyebrow: ['plans', '6 options'],
+    headline: 'choose your plan',
+    line: 'always start with a free intro. then choose what fits.',
+    footnote: 'tap a plan for all details.',
+    sheetFootnote: 'intro first? it is free.',
+  },
+  thePlan: {
+    eyebrow: ['the stuurman plan', '12 weeks'],
+    headline: 'a plan that grows with you, week by week',
+    k: 'strength first. heavy where it counts, light where it can be. every session builds on the last.',
+    m: 'mobility too. hips, back and shoulders that move with you, so strength works outside the studio. two minutes per side, every day.',
+  },
+  founder: {
+    eyebrow: ['about jaap', ''],
+    name: 'jaap stuurman',
+    role: 'personal trainer, since 2019 in amsterdam west',
+    quote: '“i started with one question for every client: where do you want to be stronger a year from now?”',
+    lines: [
+      'jaap has trained people who want to get stronger for years.',
+      'from first deadlift to marathon, from office to building site.',
+      'one plan, one coach and a step every week.',
+    ],
+    approach: ['intro, free', 'strength and mobility assessment', 'your plan, week by week'],
+  },
+  quote: 'trained by jaap. no tricks, just a plan that fits your week and makes you a step stronger every week.',
+  poster: {
+    top: ['breathe better', 'train smarter', '&', 'sleep better.'],
+    lines: ['strong', 'stronger', 'strongest'],
+    bottom: 'between stimulus & response is space to grow.',
+  },
+  intake: {
+    eyebrow: ['intake', '2 minutes'],
+    headline: 'book your intro',
+    line: 'jaap gets back to you within 24 hours by whatsapp or email.',
+    how: ['you fill in this form.', 'jaap texts or emails within 24 hours.', 'free intro and intake in the studio.'],
+    privacy: 'we only use your details to contact you. health questions wait for the intake, not this form.',
+    healthNote: 'if yes, we do the health check (par-q+) together at your first session. sometimes we ask your gp first.',
+    consent: 'i agree that stuurman pt may use my details to contact me.',
+  },
+}

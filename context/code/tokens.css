@@ -1,0 +1,31 @@
+/* Stuurman PT brand tokens. Values mirror the Figma variables in collection "Stuurman brand". */
+@import '@fontsource/archivo/100.css';
+@import '@fontsource/archivo/200.css';
+@import '@fontsource/archivo/300.css';
+@import '@fontsource/archivo/400.css';
+@import '@fontsource/archivo/500.css';
+@import '@fontsource/archivo/600.css';
+@import '@fontsource/archivo/700.css';
+@import '@fontsource/archivo/800.css';
+@import '@fontsource/archivo/900.css';
+@import '@fontsource/archivo-narrow/700.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+
+:root {
+  /* colour/sand, colour/black, colour/cobalt, colour/sage, colour/white (RGB triplets for alpha support) */
+  --colour-sand: 227 213 188;
+  --colour-black: 11 11 11;
+  --colour-cobalt: 31 75 184;
+  --colour-sage: 157 179 154;
+  --colour-white: 255 255 255;
+  --colour-photo-fallback: 112 107 99;
+
+  --font-display: 'Archivo', sans-serif;       /* headlines: weight ramp 100 to 900 */
+  --font-grotesk: 'Archivo', sans-serif;       /* wordmark text, weight ramp */
+  --font-narrow: 'Archivo Narrow', sans-serif; /* condensed labels */
+  --font-ui: 'Inter', sans-serif;              /* microtype, body */
+
+  /* Approved pairs. Rule: sage and sand never touch. */
+  --pair-rule: 'sage+sand forbidden';
+}

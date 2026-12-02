@@ -4,9 +4,12 @@ import { LogoMain } from '../components/Logo'
 import { copy } from '../content'
 import { cut } from '../shapes'
 
-function Plate({ letter }: { letter: string }) {
+function Plate({ letter, light }: { letter: string; light?: boolean }) {
   return (
-    <span aria-hidden="true" className="chamfer label flex h-10 w-10 shrink-0 items-center justify-center text-[20px] text-white [--cut:10px] [--fill:var(--colour-black)]">
+    <span
+      aria-hidden="true"
+      className={`chamfer label flex h-10 w-10 shrink-0 items-center justify-center text-[20px] [--cut:10px] ${light ? 'text-cobalt [--fill:var(--colour-white)]' : 'text-white [--fill:var(--colour-black)]'}`}
+    >
       {letter}
     </span>
   )
@@ -15,8 +18,32 @@ function Plate({ letter }: { letter: string }) {
 export function ThePlan() {
   const t = copy.thePlan
   return (
-    <section aria-label="the stuurman plan" className="bg-sage lg:bg-white">
-      <div className="px-page mx-auto max-w-[1440px] py-14 lg:py-24">
+    <section aria-label="the stuurman plan" className="lg:bg-white">
+      {/* Mobile: two equal halves, cobalt for strength, sage for mobility. */}
+      <div className="grid grid-rows-[1fr_1fr] lg:hidden">
+        <div className="on-dark bg-cobalt px-page py-12 text-white">
+          <Eyebrow parts={t.eyebrow} className="!opacity-80" />
+          <RampHeadline text={t.headline} className="mt-3 text-[clamp(40px,11vw,56px)]" />
+          <div className="mt-8 flex gap-4">
+            <Plate letter="K" light />
+            <p className="text-[15px]">
+              <span className="label mb-1 block text-[18px]">strength</span>
+              {t.k}
+            </p>
+          </div>
+        </div>
+        <div className="flex flex-col justify-center bg-sage px-page py-12">
+          <div className="flex gap-4">
+            <Plate letter="M" />
+            <p className="text-[15px]">
+              <span className="label mb-1 block text-[18px]">mobility</span>
+              {t.m}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div className="px-page mx-auto hidden max-w-[1440px] py-24 lg:block">
         <div className="lg:grid lg:grid-cols-12 lg:gap-6">
           <Eyebrow parts={t.eyebrow} className="lg:col-span-4" />
           <RampHeadline text={t.headline} className="mt-3 text-[clamp(40px,11vw,56px)] lg:col-span-6 lg:col-start-7 lg:mt-0 lg:text-[clamp(56px,5vw,76px)]" />

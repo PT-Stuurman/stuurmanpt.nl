@@ -5,13 +5,12 @@
  */
 
 export const contact = {
-  email: 'hallo@stuurmanpt.nl',
-  /** PLACEHOLDER: real phone number. */
-  phoneDisplay: '+31 6 00 00 00 00',
-  /** PLACEHOLDER: real whatsapp number, digits only with country code, no +. */
-  whatsapp: '31600000000',
-  instagram: '@stuurmanpt',
-  instagramUrl: 'https://www.instagram.com/stuurmanpt',
+  email: 'jaap.stuurman@gmail.com',
+  phoneDisplay: '06 53 41 60 66',
+  /** WhatsApp number, digits only with country code, no +. */
+  whatsapp: '31653416066',
+  instagram: '@jaapstuurman',
+  instagramUrl: 'https://www.instagram.com/jaapstuurman',
   /** PLACEHOLDER: real kvk number. */
   kvk: '00000000',
   /** PLACEHOLDER: real studio address. */

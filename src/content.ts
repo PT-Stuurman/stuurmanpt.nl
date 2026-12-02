@@ -11,10 +11,11 @@ export const contact = {
   whatsapp: '31653416066',
   instagram: '@jaapstuurman',
   instagramUrl: 'https://www.instagram.com/jaapstuurman',
-  /** PLACEHOLDER: real kvk number. */
-  kvk: '00000000',
-  /** PLACEHOLDER: real studio address. */
-  studio: 'amsterdam west',
+  kvk: '34350826',
+  studio: 'iconic studio',
+  street: 'visseringstraat 33',
+  city: 'amsterdam',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Iconic+Studio+Visseringstraat+33+Amsterdam',
 }
 
 export type PlanGroup = 'programme' | 'single' | 'alongside'

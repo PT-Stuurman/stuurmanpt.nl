@@ -51,7 +51,10 @@ export function About() {
           <div id="studio" className="anchor mt-12">
             <RampHeadline as="h3" text="the studio" className="text-[40px] lg:text-[56px]" />
             <p className="mt-4 text-[15px] text-black/80">
-              one on one, in the studio in {contact.studio}.
+              one on one at {contact.studio}, {contact.street} in amsterdam west.{' '}
+              <a href={contact.mapsUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+                open in maps →
+              </a>
             </p>
           </div>
         </div>

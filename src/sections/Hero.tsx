@@ -8,7 +8,7 @@ export function Hero() {
   return (
     <section id="top" className="on-dark relative -mt-16 overflow-hidden bg-black text-white">
       <img
-        src="/img/stand.webp"
+        src={`${import.meta.env.BASE_URL}img/stand.webp`}
         alt="jaap stuurman, personal trainer, in the studio"
         width={803}
         height={760}

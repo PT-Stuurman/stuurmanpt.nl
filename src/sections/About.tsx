@@ -11,7 +11,7 @@ export function About() {
       <div id="story" className="anchor mt-6 grid gap-8 lg:grid-cols-12 lg:gap-6">
         <div className="flex gap-5 lg:col-span-5 lg:block">
           <img
-            src="/img/smile.webp"
+            src={`${import.meta.env.BASE_URL}img/smile.webp`}
             alt="portrait of jaap stuurman outdoors"
             loading="lazy"
             width={400}

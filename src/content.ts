@@ -133,7 +133,9 @@ export const copy = {
   },
   thePlan: {
     eyebrow: ['the stuurman plan', '12 weeks'],
-    headline: 'a plan that grows with you, week by week',
+    /** Ramp headline kept to 4 words (brand rule: 2 to 5); the rest of the line sits underneath. */
+    headline: 'a plan that grows',
+    subline: 'with you, week by week.',
     k: 'strength first. heavy where it counts, light where it can be. every session builds on the last.',
     m: 'mobility too. hips, back and shoulders that move with you, so strength works outside the studio. two minutes per side, every day.',
   },

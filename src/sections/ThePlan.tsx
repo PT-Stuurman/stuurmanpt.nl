@@ -23,7 +23,8 @@ export function ThePlan() {
       <div className="grid grid-rows-[1fr_1fr] lg:hidden">
         <div className="on-dark bg-cobalt px-page py-12 text-white">
           <Eyebrow parts={t.eyebrow} className="!opacity-80" />
-          <RampHeadline text={t.headline} className="mt-3 text-[clamp(40px,11vw,56px)]" />
+          <RampHeadline text={t.headline} className="mt-4 text-[clamp(52px,15vw,64px)]" />
+          <p className="label mt-3 text-[22px]">{t.subline}</p>
           <div className="mt-8 flex gap-4">
             <Plate letter="K" light />
             <p className="text-[15px]">
@@ -46,7 +47,10 @@ export function ThePlan() {
       <div className="px-page mx-auto hidden max-w-[1440px] py-24 lg:block">
         <div className="lg:grid lg:grid-cols-12 lg:gap-6">
           <Eyebrow parts={t.eyebrow} className="lg:col-span-4" />
-          <RampHeadline text={t.headline} className="mt-3 text-[clamp(40px,11vw,56px)] lg:col-span-6 lg:col-start-7 lg:mt-0 lg:text-[clamp(56px,5vw,76px)]" />
+          <div className="lg:col-span-6 lg:col-start-7">
+            <RampHeadline text={t.headline} className="text-[clamp(72px,7vw,110px)]" />
+            <p className="label mt-4 text-[28px]">{t.subline}</p>
+          </div>
         </div>
 
         <div className="relative mt-32 hidden lg:block" aria-hidden="true">

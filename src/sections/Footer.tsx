@@ -28,7 +28,7 @@ export function Footer() {
         </div>
         <div className="text-[14px] lg:col-span-2">
           <p className="eyebrow mb-3">studio</p>
-          <a href={contact.mapsUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">
+          <a href={contact.mapsUrl} target="_blank" rel="noopener noreferrer" className="block hover:underline">
             {contact.studio}
             <br />
             {contact.street}

@@ -1,6 +1,7 @@
 import { RampHeadline } from '../components/RampHeadline'
 import { Eyebrow } from '../components/Eyebrow'
 import { copy, contact } from '../content'
+import { photo } from '../img'
 
 export function About() {
   const f = copy.founder
@@ -11,12 +12,13 @@ export function About() {
       <div id="story" className="anchor mt-6 grid gap-8 lg:grid-cols-12 lg:gap-6">
         <div className="flex gap-5 lg:col-span-5 lg:block">
           <img
-            src={`${import.meta.env.BASE_URL}img/smile.webp`}
-            alt="portrait of jaap stuurman outdoors"
+            {...photo('window', [640, 1200, 1800])}
+            sizes="(min-width: 1024px) 440px, 120px"
+            alt="jaap stuurman in warm window light"
             loading="lazy"
-            width={400}
-            height={999}
-            className="photo clip-chamfer h-[170px] w-[120px] shrink-0 object-cover object-[50%_20%] [--cut:14px] lg:h-[560px] lg:w-full lg:max-w-[440px] lg:[--cut:56px]"
+            width={1200}
+            height={1799}
+            className="clip-chamfer bg-photo-fallback h-[170px] w-[120px] shrink-0 object-cover object-[60%_15%] [--cut:14px] lg:h-[560px] lg:w-full lg:max-w-[440px] lg:[--cut:56px]"
           />
           <div className="lg:mt-6">
             <h2 className="label text-[22px] leading-tight lg:text-[28px]">{f.name}</h2>

@@ -2,18 +2,20 @@ import { RampHeadline } from '../components/RampHeadline'
 import { ButtonLink, Arrow } from '../components/Button'
 import { Eyebrow } from '../components/Eyebrow'
 import { copy } from '../content'
+import { photo } from '../img'
 
 export function Hero() {
   const h = copy.hero
   return (
     <section id="top" className="on-dark relative -mt-16 overflow-hidden bg-black text-white">
       <img
-        src={`${import.meta.env.BASE_URL}img/stand.webp`}
+        {...photo('standing', [640, 1200, 1800])}
+        sizes="(min-width: 1024px) 62vw, 100vw"
         alt="jaap stuurman, personal trainer, in the studio"
-        width={803}
-        height={760}
+        width={1200}
+        height={1799}
         fetchPriority="high"
-        className="photo absolute inset-0 h-full w-full object-cover object-[50%_15%] opacity-70 lg:left-auto lg:w-[62%] lg:object-[50%_15%] lg:opacity-100"
+        className="photo absolute inset-0 h-full w-full object-cover object-[50%_12%] opacity-70 lg:left-auto lg:w-[62%] lg:object-[50%_10%] lg:opacity-100"
       />
       <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-black/40 lg:bg-gradient-to-r lg:from-black lg:via-black/60 lg:to-transparent" />
 

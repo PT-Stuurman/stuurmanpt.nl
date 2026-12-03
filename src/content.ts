@@ -19,7 +19,7 @@ export const contact = {
 }
 
 export type PlanGroup = 'programme' | 'single' | 'alongside'
-export type IntakePlan = '1-on-1' | 'duo' | '12 week plan' | 'online' | 'not sure yet'
+export type IntakePlan = '1-on-1' | 'duo' | '2+ per week' | 'online' | 'not sure yet'
 
 export type Plan = {
   id: string
@@ -38,15 +38,15 @@ export type Plan = {
 export const plans: Plan[] = [
   {
     id: '12-week-plan',
-    name: '12 week plan',
-    price: '€ 995',
-    priceNote: 'one-off',
-    sub: '12 sessions, one a week',
-    bullets: ['12 sessions, one a week', 'a plan for the days in between', 'assessment in week 1, 6 and 12'],
+    name: '2 or more sessions per week',
+    price: '€ 95',
+    priceNote: 'including vat, per session',
+    sub: '2 or more sessions per week',
+    bullets: ['60 minutes, just you and jaap', 'programme built on your goal', '3 or 6 months commitment'],
     group: 'programme',
     tag: 'most chosen · programme',
     featured: true,
-    intake: '12 week plan',
+    intake: '2+ per week',
   },
   {
     id: '1-on-1-session',

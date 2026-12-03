@@ -51,10 +51,10 @@ export const plans: Plan[] = [
   {
     id: '1-on-1-session',
     name: '1-on-1 session',
-    price: '€ 85',
-    priceNote: 'per session',
+    price: '€ 105',
+    priceNote: 'including vat, per session',
     sub: '60 minutes, just you and jaap',
-    bullets: ['60 minutes, just you and jaap', 'programme built on your goal', 'single session, no subscription'],
+    bullets: ['60 minutes, just you and jaap', 'programme built on your goal', 'single session, 3 months commitment'],
     group: 'single',
     tag: '01 · strength',
     intake: '1-on-1',

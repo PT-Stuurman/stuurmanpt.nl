@@ -4,6 +4,20 @@ import { LogoMain } from '../components/Logo'
 import { copy } from '../content'
 import { cut } from '../shapes'
 
+function MobilityText({ className = '' }: { className?: string }) {
+  const m = copy.thePlan.mobility
+  return (
+    <div className={className}>
+      <h3 className="label text-[24px] leading-tight">{m.headline}</h3>
+      <div className="mt-3 space-y-3 text-[15px] lg:text-[16px]">
+        {m.paragraphs.map((para) => (
+          <p key={para}>{para}</p>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 function Plate({ letter, light }: { letter: string; light?: boolean }) {
   return (
     <span
@@ -19,8 +33,8 @@ export function ThePlan() {
   const t = copy.thePlan
   return (
     <section aria-label="the stuurman plan" className="lg:bg-white">
-      {/* Mobile: two equal halves, cobalt for strength, sage for mobility. */}
-      <div className="grid grid-rows-[1fr_1fr] lg:hidden">
+      {/* Mobile: cobalt half for strength, sage half for mobility (sized to their text). */}
+      <div className="grid lg:hidden">
         <div className="on-dark bg-cobalt px-page py-12 text-white">
           <Eyebrow parts={t.eyebrow} className="!opacity-80" />
           <RampHeadline text={t.headline} className="mt-4 text-[clamp(52px,15vw,64px)]" />
@@ -41,6 +55,7 @@ export function ThePlan() {
               {t.m}
             </p>
           </div>
+          <MobilityText className="mt-8" />
         </div>
       </div>
 
@@ -74,12 +89,15 @@ export function ThePlan() {
               {t.k}
             </p>
           </div>
-          <div className="flex gap-4">
-            <Plate letter="M" />
-            <p className="text-[15px] lg:text-[16px]">
-              <span className="label mb-1 block text-[18px]">mobility</span>
-              {t.m}
-            </p>
+          <div>
+            <div className="flex gap-4">
+              <Plate letter="M" />
+              <p className="text-[15px] lg:text-[16px]">
+                <span className="label mb-1 block text-[18px]">mobility</span>
+                {t.m}
+              </p>
+            </div>
+            <MobilityText className="mt-8 pl-14" />
           </div>
         </div>
       </div>

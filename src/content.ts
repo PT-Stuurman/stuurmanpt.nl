@@ -140,6 +140,18 @@ export const copy = {
     subline: 'with you, week by week.',
     k: 'strength first. heavy where it counts, light where it can be. every session builds on the last.',
     m: 'mobility too. hips, back and shoulders that move with you, so strength works outside the studio. two minutes per side, every day.',
+    /** Mobility approach, in jaap's own words, based on his betere mobiliteit course. */
+    mobility: {
+      headline: 'mobility you can use',
+      paragraphs: [
+        "mobility isn't something you stretch into. it's what you get when strength, control and range work together. making you \"looser\" feels good for a day; building capacity lasts.",
+        "so we start with your goal: a deep squat, a pull-up, reaching overhead without that pinch in your shoulder. we test what that movement asks of you and find what's missing.",
+        'first you learn to own the range you already have, with active control, slow and fast, before we chase more.',
+        'where you need more range, we build it with strength at the end of it: slow, loaded lengthening and holds, step by step.',
+        'and the movement you came for stays in your plan from day one. lighter, smaller or at another angle, until you can do the real thing.',
+        'no quick fix, no magic foam roller. just joints that do what you ask, for the long run.',
+      ],
+    },
   },
   founder: {
     eyebrow: ['about jaap', ''],

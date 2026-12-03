@@ -112,7 +112,7 @@ export function Plans() {
   const p = copy.plans
   const featured = plans.find((x) => x.featured)!
   const groups: { title: string; ids: string[] }[] = [
-    { title: 'single sessions', ids: ['1-on-1-session', 'duo-training', '10-session-pass'] },
+    { title: 'single sessions', ids: ['1-on-1-session', 'duo-training'] },
     { title: 'alongside your training', ids: ['online-coaching'] },
   ]
 
@@ -130,7 +130,7 @@ export function Plans() {
 
   const shown = plans.filter((x) => filter === 'all' || x.group === filter)
   // Desktop order follows the mockup: featured plan in the top-right slot.
-  const desktopOrder = ['1-on-1-session', 'duo-training', '12-week-plan', 'online-coaching', '10-session-pass']
+  const desktopOrder = ['1-on-1-session', 'duo-training', '12-week-plan', 'online-coaching']
   shown.sort((a, b) => desktopOrder.indexOf(a.id) - desktopOrder.indexOf(b.id))
 
   return (
@@ -161,7 +161,7 @@ export function Plans() {
             )
           })}
         </div>
-        <div className="mt-8 grid grid-cols-3 gap-5">
+        <div className="mt-8 grid grid-cols-2 gap-5 xl:grid-cols-4">
           {shown.map((plan) => (
             <PlanCard key={plan.id} plan={plan} />
           ))}

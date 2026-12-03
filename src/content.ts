@@ -87,6 +87,13 @@ export const plans: Plan[] = [
     tag: '03 · online',
     intake: 'online',
   },
+]
+
+/**
+ * Parked offers: not shown on the site. Move an entry back into `plans`
+ * (and into the desktop order / mobile group in Plans.tsx) to bring it back.
+ */
+export const parkedPlans: Plan[] = [
   {
     id: '10-session-pass',
     name: 'fit 2027 10-session pass',
@@ -120,7 +127,7 @@ export const copy = {
     line: 'making you strong for real life: the stairs, the bags, your back. with a plan, patience and real attention.',
   },
   plans: {
-    eyebrow: ['plans', '5 options'],
+    eyebrow: ['plans', '4 options'],
     headline: 'choose your plan',
     line: 'always start with a free intro. then choose what fits.',
     footnote: 'tap a plan for all details.',

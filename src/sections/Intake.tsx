@@ -12,7 +12,7 @@ const goals = ['get stronger', 'move better', 'less pain', 'lose weight', 'sport
 const prefs = ['whatsapp', 'email', 'call'] as const
 const experiences = ['new', 'now and then', 'already training']
 const whens = ['morning', 'evening', 'weekend']
-const planOptions: IntakePlan[] = ['1-on-1', '2+ per week', 'duo', 'online', '10-session pass', 'not sure yet']
+const planOptions: IntakePlan[] = ['1-on-1', '2+ per week', 'duo', 'online', 'not sure yet']
 
 type Form = {
   name: string

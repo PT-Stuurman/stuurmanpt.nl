@@ -19,7 +19,7 @@ export const contact = {
 }
 
 export type PlanGroup = 'programme' | 'single' | 'alongside'
-export type IntakePlan = '1-on-1' | 'duo' | '2+ per week' | 'online' | 'not sure yet'
+export type IntakePlan = '1-on-1' | 'duo' | '2+ per week' | 'online' | '10-session pass' | 'not sure yet'
 
 export type Plan = {
   id: string
@@ -87,6 +87,17 @@ export const plans: Plan[] = [
     tag: '03 · online',
     intake: 'online',
   },
+  {
+    id: '10-session-pass',
+    name: 'fit 2027 10-session pass',
+    price: '€ 750',
+    priceNote: '€ 75 per session',
+    sub: '€ 75 per session, valid 4 months',
+    bullets: ['10 sessions of 60 minutes', 'valid for 4 months', 'free intake and assessment', 'share it with a regular training buddy'],
+    group: 'single',
+    tag: '04 · strength',
+    intake: '10-session pass',
+  },
 ]
 
 export const planFilters: { id: 'all' | PlanGroup; label: string }[] = [
@@ -109,7 +120,7 @@ export const copy = {
     line: 'making you strong for real life: the stairs, the bags, your back. with a plan, patience and real attention.',
   },
   plans: {
-    eyebrow: ['plans', '4 options'],
+    eyebrow: ['plans', '5 options'],
     headline: 'choose your plan',
     line: 'always start with a free intro. then choose what fits.',
     footnote: 'tap a plan for all details.',

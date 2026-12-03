@@ -13,13 +13,13 @@ export function About() {
       <div id="story" className="anchor mt-6 grid gap-8 lg:grid-cols-12 lg:gap-6">
         <div className="lg:sticky lg:top-24 lg:col-span-5 lg:self-start">
           <img
-            {...photo('window', [640, 1200, 1800])}
+            {...photo('seated', [640, 1200, 1800])}
             sizes="(min-width: 1024px) 440px, 100vw"
-            alt="jaap stuurman in warm window light"
+            alt="jaap stuurman, seated, in black and white"
             loading="lazy"
             width={1200}
             height={1799}
-            className="clip-chamfer bg-photo-fallback aspect-[4/5] w-full object-cover object-[60%_15%] [--cut:32px] lg:h-[560px] lg:w-full lg:max-w-[440px] lg:[--cut:56px]"
+            className="clip-chamfer bg-photo-fallback aspect-[4/5] w-full object-cover object-[50%_20%] [--cut:32px] lg:h-[560px] lg:w-full lg:max-w-[440px] lg:[--cut:56px]"
           />
           <div className="mt-5 lg:mt-6">
             <h2 className="label text-[22px] leading-tight lg:text-[28px]">{f.name}</h2>

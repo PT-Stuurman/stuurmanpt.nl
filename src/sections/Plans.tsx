@@ -30,8 +30,8 @@ function PlanCard({ plan }: { plan: Plan }) {
         {dark && <span className="lg:hidden" />}
       </p>
       <h3 className="label mt-2 text-[26px] leading-tight lg:text-[28px]">{plan.name}</h3>
-      <p className="mt-3 flex items-baseline gap-2">
-        <span className="font-display text-[34px] leading-none" style={{ fontWeight: 800 }}>
+      <p className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+        <span className="whitespace-nowrap font-display text-[34px] leading-none" style={{ fontWeight: 800 }}>
           {plan.price}
         </span>
         <span className={`text-[12px] ${dark ? 'text-white/60' : 'text-black/60'}`}>{plan.priceNote}</span>
@@ -80,8 +80,8 @@ function Sheet({ plan, onClose }: { plan: Plan; onClose: () => void }) {
           </button>
         </div>
         <RampHeadline as="h3" text={plan.name} className="text-[36px]" />
-        <p className="mt-3 flex items-baseline gap-2">
-          <span className="font-display text-[44px] leading-none" style={{ fontWeight: 800 }}>
+        <p className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+          <span className="whitespace-nowrap font-display text-[44px] leading-none" style={{ fontWeight: 800 }}>
             {plan.price}
           </span>
           <span className="text-[13px] text-black/60">{plan.priceNote}</span>
@@ -112,8 +112,8 @@ export function Plans() {
   const p = copy.plans
   const featured = plans.find((x) => x.featured)!
   const groups: { title: string; ids: string[] }[] = [
-    { title: 'single sessions', ids: ['1-on-1-session', 'duo-training', '10-session-pass'] },
-    { title: 'alongside your training', ids: ['online-coaching', 'mobility-check'] },
+    { title: 'single sessions', ids: ['1-on-1-session', 'duo-training'] },
+    { title: 'alongside your training', ids: ['online-coaching'] },
   ]
 
   useEffect(() => {
@@ -130,7 +130,7 @@ export function Plans() {
 
   const shown = plans.filter((x) => filter === 'all' || x.group === filter)
   // Desktop order follows the mockup: featured plan in the top-right slot.
-  const desktopOrder = ['1-on-1-session', 'duo-training', '12-week-plan', 'online-coaching', '10-session-pass', 'mobility-check']
+  const desktopOrder = ['1-on-1-session', 'duo-training', '12-week-plan', 'online-coaching']
   shown.sort((a, b) => desktopOrder.indexOf(a.id) - desktopOrder.indexOf(b.id))
 
   return (
@@ -161,7 +161,7 @@ export function Plans() {
             )
           })}
         </div>
-        <div className="mt-8 grid grid-cols-3 gap-5">
+        <div className="mt-8 grid grid-cols-2 gap-5 xl:grid-cols-4">
           {shown.map((plan) => (
             <PlanCard key={plan.id} plan={plan} />
           ))}
@@ -189,7 +189,7 @@ export function Plans() {
                         <span className="label block text-[20px] leading-tight">{plan.name}</span>
                         <span className="block text-[13px] text-black/60">{plan.sub}</span>
                       </span>
-                      <span className="label text-[18px]">{plan.price}</span>
+                      <span className="label whitespace-nowrap text-[18px]">{plan.price}</span>
                       <span aria-hidden="true" className="text-[18px]">›</span>
                     </button>
                   </li>

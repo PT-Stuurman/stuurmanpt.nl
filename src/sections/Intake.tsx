@@ -285,7 +285,7 @@ export function Intake() {
                       </Chip>
                     </Group>
                     <p className="max-w-[460px] text-[13px] text-black/70">
-                      {f.discuss === 'yes' ? i.healthNote : 'no details here, please. we talk about it in person.'}
+                      {f.discuss === 'yes' ? i.healthNote : 'no details here, please. i go through it with you in person.'}
                     </p>
                   </>
                 )}

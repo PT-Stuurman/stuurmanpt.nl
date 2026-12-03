@@ -82,10 +82,10 @@ export function ThePlan() {
           </svg>
         </div>
 
-        <div className="mt-10 grid gap-8 lg:mt-20 lg:grid-cols-2 lg:gap-24">
-          <div>
+        <div className="mt-10 grid gap-8 lg:mt-20 lg:grid-cols-2 lg:gap-6">
+          <div className="on-dark bg-cobalt p-12 text-white">
             <div className="flex gap-4">
-              <Plate letter="K" />
+              <Plate letter="K" light />
               <p className="text-[15px] lg:text-[16px]">
                 <span className="label mb-1 block text-[18px]">strength</span>
                 {t.k}
@@ -93,7 +93,7 @@ export function ThePlan() {
             </div>
             <BlockText part="strength" className="mt-8 pl-14" />
           </div>
-          <div>
+          <div className="bg-sage p-12">
             <div className="flex gap-4">
               <Plate letter="M" />
               <p className="text-[15px] lg:text-[16px]">

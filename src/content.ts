@@ -78,7 +78,7 @@ export const plans: Plan[] = [
     sub: 'hips, back and shoulders assessed',
     bullets: ['45 minutes', 'movement scan from hip to shoulder', '3 exercises for home', 'advice on your next step'],
     group: 'alongside',
-    tag: '03 · mobility',
+    tag: '05 · mobility',
     intake: 'not sure yet',
   },
   {
@@ -95,12 +95,17 @@ export const plans: Plan[] = [
   {
     id: 'online-coaching',
     name: 'online coaching',
-    price: '€ 149',
-    priceNote: 'per month',
+    price: '€ 180',
+    priceNote: 'including vat, per 4 weeks',
     sub: 'plan and check-ins remotely',
-    bullets: ['plan in the app', 'weekly check-in via whatsapp', 'video feedback on your technique'],
+    bullets: [
+      'plan in the app',
+      'weekly check-in via whatsapp',
+      '2 weekly video feedback on your technique',
+      '1 studio workout per 4 weeks (if possible)',
+    ],
     group: 'alongside',
-    tag: '05 · online',
+    tag: '03 · online',
     intake: 'online',
   },
 ]

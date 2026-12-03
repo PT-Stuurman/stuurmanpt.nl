@@ -67,7 +67,7 @@ export const plans: Plan[] = [
     sub: '€ 75 per session, valid 4 months',
     bullets: ['10 sessions of 60 minutes', 'valid for 4 months', 'free intake and assessment', 'share it with a regular training buddy'],
     group: 'single',
-    tag: '02 · strength',
+    tag: '04 · strength',
     intake: '1-on-1',
   },
   {
@@ -84,12 +84,12 @@ export const plans: Plan[] = [
   {
     id: 'duo-training',
     name: 'duo training',
-    price: '€ 110',
-    priceNote: 'per session (€ 55 each)',
-    sub: 'with a partner or friend',
-    bullets: ['two people, one coach', '60 minutes at your level', 'great with a partner or colleague'],
+    price: '€ 157,50',
+    priceNote: 'per session (€ 78,75 each)',
+    sub: 'with a partner, family or colleague',
+    bullets: ['two people, one coach', '60 minutes at your level', 'great with a partner, family or colleague'],
     group: 'single',
-    tag: '04 · together',
+    tag: '02 · together',
     intake: 'duo',
   },
   {

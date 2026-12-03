@@ -112,7 +112,7 @@ export function Plans() {
   const p = copy.plans
   const featured = plans.find((x) => x.featured)!
   const groups: { title: string; ids: string[] }[] = [
-    { title: 'single sessions', ids: ['1-on-1-session', '10-session-pass', 'duo-training'] },
+    { title: 'single sessions', ids: ['1-on-1-session', 'duo-training', '10-session-pass'] },
     { title: 'alongside your training', ids: ['mobility-check', 'online-coaching'] },
   ]
 
@@ -130,7 +130,7 @@ export function Plans() {
 
   const shown = plans.filter((x) => filter === 'all' || x.group === filter)
   // Desktop order follows the mockup: featured plan in the top-right slot.
-  const desktopOrder = ['1-on-1-session', '10-session-pass', '12-week-plan', 'mobility-check', 'duo-training', 'online-coaching']
+  const desktopOrder = ['1-on-1-session', 'duo-training', '12-week-plan', '10-session-pass', 'mobility-check', 'online-coaching']
   shown.sort((a, b) => desktopOrder.indexOf(a.id) - desktopOrder.indexOf(b.id))
 
   return (

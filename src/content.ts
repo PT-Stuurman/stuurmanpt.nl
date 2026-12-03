@@ -144,7 +144,7 @@ export const copy = {
   founder: {
     eyebrow: ['about jaap', ''],
     name: 'jaap stuurman',
-    role: 'personal trainer, since 2019 in amsterdam west',
+    role: 'nsca-certified personal trainer, iconic studio amsterdam',
     quote: '“i started with one question for every client: where do you want to be stronger a year from now?”',
     lines: [
       'jaap has trained people who want to get stronger for years.',
@@ -153,15 +153,15 @@ export const copy = {
     ],
     approach: ['intro, free', 'strength and mobility assessment', 'your plan, week by week'],
     story: {
-      headline: 'strong for the long run',
+      headline: 'strength that lasts',
       paragraphs: [
-        "i'm jaap, a personal trainer in amsterdam. i train strength and mobility, because those two decide how well you keep moving, year after year.",
-        "muscle doesn't just stay. from your thirties on, you slowly lose it unless you give your body a reason to keep it, and strength fades faster than muscle does. you notice it in small things first: a heavy suitcase, a low chair, getting up off the floor. the good news is that your body responds to training at any age. people in their nineties have doubled their strength in a few months of serious lifting.",
-        "strength alone isn't the whole story. if a joint has lost its range, you end up working around it until something gives. so i look for where your movement gets stuck, in the hips, the ankles, the shoulders or the spine, and we fix it. mobility work isn't a separate stretching session with me. it's built into every workout, between the heavy sets.",
-        "the rest is simple and measurable. we test where you stand, train with progressive load and track your numbers, so you can see yourself getting stronger.",
-        "i'm in my fifties, i'm two metres tall, and i train the way i coach. i want you to be able to carry your own groceries, play on the floor with the kids, and say yes to whatever comes next.",
+        "i'm jaap. i've been lifting since i was fifteen, mostly because i wanted to look less like a two-metre beanpole. building muscle never came easy for me, and that taught me patience and a lot about what actually works.",
+        "for years i worked as a freelance marketing and communications consultant in entertainment and media. it was fun and fast-paced, with too little sleep. at 48 it caught up with me, and i started thinking about what i wanted to do with my days. at 50 i changed course: i trained as a personal trainer and started at omnia personal training in amsterdam. i haven't looked back since.",
+        "what i love most about this job is the people. someone who couldn't do a single push-up now does ten. a client finally feels their hips move freely in a squat. a shoulder that used to catch now moves smoothly through the whole range. someone realises they're stronger than they were last month. moments like that make my day.",
+        "my own training shows what's possible. in the past two years, in my early fifties, i've added almost 5 kg of lean muscle through better food, smart programming and mobility work that builds real capacity. strength and mobility keep you capable for the long run, and you can start at any point.",
+        "i'm an nsca-certified personal trainer and have completed several mobility courses with betere mobiliteit. in practice, we start by testing where you stand and finding what's holding you back. then we build you up step by step: heavy where it can be, careful where it needs to be. and we have a good laugh along the way.",
+        "since october i've been working independently from iconic studio in amsterdam. i'd love to help you get stronger.",
       ],
-      ctaLead: 'curious where you stand?',
       cta: 'book a free strength and mobility test',
     },
   },

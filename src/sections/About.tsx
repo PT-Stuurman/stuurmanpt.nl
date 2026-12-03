@@ -34,8 +34,7 @@ export function About() {
               <p key={p.slice(0, 24)}>{p}</p>
             ))}
           </div>
-          <p className="label mt-8 text-[20px]">{f.story.ctaLead}</p>
-          <ButtonLink href="#intake" full className="mt-3 lg:w-auto">
+          <ButtonLink href="#intake" full className="mt-8 lg:w-auto">
             {f.story.cta}
           </ButtonLink>
 

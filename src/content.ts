@@ -140,6 +140,15 @@ export const copy = {
     subline: 'with you, week by week.',
     k: 'strength first. heavy where it counts, light where it can be. every session builds on the last.',
     m: 'mobility too. hips, back and shoulders that move with you, so strength works outside the studio. two minutes per side, every day.',
+    strength: {
+      headline: 'strength you can feel',
+      paragraphs: [
+        "strength isn't about the heaviest lift in the room. it's carrying the shopping up the stairs, picking up your kids and still having energy left. that's what we build.",
+        'we start with your goal and test where you stand: your squat, your hinge, your push and your pull. then we know what to load and what to fix first.',
+        'heavy where it counts, light where it can be. every session builds on the last, so you feel it week by week.',
+        'no ego lifting, no random workouts. just a plan that makes you stronger for the life you live.',
+      ],
+    },
     /** Mobility approach, in jaap's own words, based on his betere mobiliteit course. */
     mobility: {
       headline: 'mobility you can use',

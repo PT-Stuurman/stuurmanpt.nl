@@ -4,8 +4,8 @@ import { LogoMain } from '../components/Logo'
 import { copy } from '../content'
 import { cut } from '../shapes'
 
-function MobilityText({ className = '' }: { className?: string }) {
-  const m = copy.thePlan.mobility
+function BlockText({ part, className = '' }: { part: 'strength' | 'mobility'; className?: string }) {
+  const m = copy.thePlan[part]
   return (
     <div className={className}>
       <h3 className="label text-[24px] leading-tight">{m.headline}</h3>
@@ -46,6 +46,7 @@ export function ThePlan() {
               {t.k}
             </p>
           </div>
+          <BlockText part="strength" className="mt-8" />
         </div>
         <div className="flex flex-col justify-center bg-sage px-page py-12">
           <div className="flex gap-4">
@@ -55,7 +56,7 @@ export function ThePlan() {
               {t.m}
             </p>
           </div>
-          <MobilityText className="mt-8" />
+          <BlockText part="mobility" className="mt-8" />
         </div>
       </div>
 
@@ -82,12 +83,15 @@ export function ThePlan() {
         </div>
 
         <div className="mt-10 grid gap-8 lg:mt-20 lg:grid-cols-2 lg:gap-24">
-          <div className="flex gap-4">
-            <Plate letter="K" />
-            <p className="text-[15px] lg:text-[16px]">
-              <span className="label mb-1 block text-[18px]">strength</span>
-              {t.k}
-            </p>
+          <div>
+            <div className="flex gap-4">
+              <Plate letter="K" />
+              <p className="text-[15px] lg:text-[16px]">
+                <span className="label mb-1 block text-[18px]">strength</span>
+                {t.k}
+              </p>
+            </div>
+            <BlockText part="strength" className="mt-8 pl-14" />
           </div>
           <div>
             <div className="flex gap-4">
@@ -97,7 +101,7 @@ export function ThePlan() {
                 {t.m}
               </p>
             </div>
-            <MobilityText className="mt-8 pl-14" />
+            <BlockText part="mobility" className="mt-8 pl-14" />
           </div>
         </div>
       </div>

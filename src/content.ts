@@ -165,6 +165,17 @@ export const copy = {
       cta: 'book a free strength and mobility test',
     },
   },
+  longRun: {
+    headline: 'strong for the long run',
+    intro: 'strength and mobility decide how well you keep moving, year after year.',
+    paragraphs: [
+      "muscle doesn't just stay. from your thirties on, you slowly lose it unless you give your body a reason to keep it, and strength fades faster than muscle does. you notice it in small things first: a heavy suitcase, a low chair, getting up off the floor. the good news is that your body responds to training at any age. people in their nineties have doubled their strength in a few months of serious lifting.",
+      "strength alone isn't the whole story. if a joint has lost its range, you end up working around it until something gives. so i look for where your movement gets stuck, in the hips, the ankles, the shoulders or the spine, and we fix it. mobility work isn't a separate stretching session with me. it's built into every workout, between the heavy sets.",
+      "the rest is simple and measurable. we test where you stand, train with progressive load and track your numbers, so you can see yourself getting stronger.",
+      "i'm in my fifties, i'm two metres tall, and i train the way i coach. i want you to be able to carry your own groceries, play on the floor with the kids, and say yes to whatever comes next.",
+    ],
+    close: 'curious where you stand?',
+  },
   quote: 'trained by jaap. no tricks, just a plan that fits your week and makes you a step stronger every week.',
   poster: {
     top: ['breathe better', 'train smarter', '&', 'sleep better.'],

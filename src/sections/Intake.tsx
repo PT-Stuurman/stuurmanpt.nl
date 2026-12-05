@@ -1,8 +1,10 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { RampHeadline } from '../components/RampHeadline'
 import { Eyebrow } from '../components/Eyebrow'
 import { Button } from '../components/Button'
 import { copy, contact, type IntakePlan } from '../content'
+
+const Booking = lazy(() => import('../components/Booking'))
 
 const steps = ['you', 'goal', 'body', 'week'] as const
 const titles = ['who are you?', 'what is your goal?', 'your body', 'your week']
@@ -80,25 +82,6 @@ function Chip({ active, children, onClick, role = 'checkbox' }: { active: boolea
     >
       {children}
     </button>
-  )
-}
-
-/** Google Calendar appointment schedule, embedded. Falls back to a plain link. */
-function BookingCalendar({ url }: { url: string }) {
-  const embed = url.includes('calendar.google.com') ? `${url}${url.includes('?') ? '&' : '?'}gv=true` : url
-  return (
-    <div className="mt-8">
-      <p className="label text-[22px]">pick your time</p>
-      <iframe
-        src={embed}
-        title="Book your free intro in Jaap's calendar"
-        loading="lazy"
-        className="mt-3 h-[640px] w-full border border-black/15 bg-white"
-      />
-      <a href={url} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-[44px] items-center text-[14px] underline underline-offset-4">
-        Open the calendar in a new tab →
-      </a>
-    </div>
   )
 }
 
@@ -200,9 +183,9 @@ export function Intake() {
         <div className="lg:col-span-4">
           <Eyebrow parts={i.eyebrow} />
           <RampHeadline text={i.headline} className="mt-3 max-w-[6ch] text-[clamp(48px,13vw,64px)] lg:text-[clamp(80px,7.6vw,110px)]" />
-          <p className="mt-5 max-w-[320px] text-[15px] text-black/80">{contact.bookingUrl ? i.calLine : i.line}</p>
+          <p className="mt-5 max-w-[320px] text-[15px] text-black/80">{contact.calLink ? i.calLine : i.line}</p>
           <ol className="mt-10 hidden space-y-3 text-[14px] lg:block">
-            {(contact.bookingUrl ? i.calHow : i.how).map((h, n) => (
+            {(contact.calLink ? i.calHow : i.how).map((h, n) => (
               <li key={h} className="flex gap-6">
                 <span className="eyebrow pt-0.5">0{n + 1}</span>
                 <span>{h}</span>
@@ -219,6 +202,13 @@ export function Intake() {
           </div>
         </div>
 
+        {contact.calLink ? (
+          <div className="lg:col-span-7 lg:col-start-6">
+            <Suspense fallback={<p className="py-20 text-[15px] text-black/60">Loading the calendar…</p>}>
+              <Booking calLink={contact.calLink} />
+            </Suspense>
+          </div>
+        ) : (
           <div className="lg:col-span-7 lg:col-start-6">
             {/* progress */}
             <ol className="grid grid-cols-4 gap-2" aria-label="steps">
@@ -242,10 +232,8 @@ export function Intake() {
                 </svg>
                 <RampHeadline as="h3" text="thank you" className="text-[48px]" animate />
                 <p className="mt-4 max-w-[420px] text-[15px]">
-                  Your {sent === 'whatsapp' ? 'WhatsApp message' : 'email'} is ready to send. Press send in the app
-                  {contact.bookingUrl ? ', then pick a time for your free intro below.' : ' and Jaap gets back to you within 24 hours.'}
+                  Your {sent === 'whatsapp' ? 'WhatsApp message' : 'email'} is ready to send. Press send in the app and Jaap gets back to you within 24 hours.
                 </p>
-                {contact.bookingUrl && <BookingCalendar url={contact.bookingUrl} />}
                 <button type="button" className="mt-6 min-h-[44px] text-[14px] underline underline-offset-4" onClick={() => setSent(null)}>
                   back to the form
                 </button>
@@ -398,6 +386,7 @@ export function Intake() {
               </form>
             )}
           </div>
+        )}
       </div>
     </section>
   )

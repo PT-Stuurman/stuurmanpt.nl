@@ -199,7 +199,6 @@ export const copy = {
   },
   quote: 'Trained by Jaap. No tricks, just a plan that fits your week and makes you a step stronger every week.',
   poster: {
-    top: ['breathe better', 'train smarter', '&', 'sleep better.'],
     lines: ['strong', 'stronger', 'strongest'],
     bottom: 'between stimulus & response is space to grow.',
   },

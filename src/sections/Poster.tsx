@@ -9,12 +9,7 @@ export function Poster() {
   return (
     <section aria-label="strong, stronger, strongest: client stories" className="bg-sage">
       <div className="px-page mx-auto max-w-[1440px] py-12 lg:py-16">
-        <p className="label flex flex-wrap justify-between gap-x-4 text-[15px] lg:text-[20px]">
-          {p.top.map((t) => (
-            <span key={t}>{t}</span>
-          ))}
-        </p>
-        <div className="mt-10 flex flex-col-reverse gap-8 lg:mt-20 lg:grid lg:grid-cols-12 lg:items-center lg:gap-6">
+        <div className="flex flex-col-reverse gap-8 lg:grid lg:grid-cols-12 lg:items-center lg:gap-6">
           <div className="lg:col-span-3">
             <ButtonLink href="#intake" variant="dark" full className="lg:w-auto">
               book your intro

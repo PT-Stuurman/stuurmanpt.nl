@@ -235,6 +235,9 @@ export const copy = {
     line: 'Jaap gets back to you within 24 hours by WhatsApp or email.',
     /** Used instead of line/how once contact.calLink is set. */
     calLine: 'Pick a time that suits you. It goes straight into my calendar.',
+    calEyebrow: ['pick a time', 'free'],
+    calTitle: 'free intro',
+    calMeta: '60 minutes · iconic studio, amsterdam west',
     calHow: ['Pick a day and time.', 'Answer a few short questions.', 'Free intro and intake in the studio.'],
     how: ['You fill in this form.', 'Jaap texts or emails within 24 hours.', 'Free intro and intake in the studio.'],
     privacy: 'I only use your details to contact you. Health questions wait for the intake, not this form.',

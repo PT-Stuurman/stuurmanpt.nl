@@ -204,9 +204,19 @@ export function Intake() {
 
         {contact.calLink ? (
           <div className="lg:col-span-7 lg:col-start-6">
-            <Suspense fallback={<p className="py-20 text-[15px] text-black/60">Loading the calendar…</p>}>
-              <Booking calLink={contact.calLink} />
-            </Suspense>
+            <Eyebrow parts={i.calEyebrow} />
+            {/* One sage panel: black label strip on top, the calendar blends into it below. */}
+            <div className="clip-chamfer mt-3 bg-sage [--cut:24px] lg:[--cut:40px]">
+              <p className="label flex flex-wrap items-center justify-between gap-x-6 gap-y-1 bg-black px-5 py-3 text-[16px] text-white lg:px-8 lg:pl-14">
+                <span>{i.calTitle}</span>
+                <span className="text-sage">{i.calMeta}</span>
+              </p>
+              <div className="px-1 pb-6 pt-2 lg:px-4 lg:pb-10">
+                <Suspense fallback={<p className="px-5 py-20 text-[15px] text-black/70">Loading the calendar…</p>}>
+                  <Booking calLink={contact.calLink} />
+                </Suspense>
+              </div>
+            </div>
           </div>
         ) : (
           <div className="lg:col-span-7 lg:col-start-6">

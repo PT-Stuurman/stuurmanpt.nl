@@ -3,25 +3,26 @@ import { ButtonLink } from '../components/Button'
 import { copy } from '../content'
 import { Stories } from './Stories'
 
-/** The one visual break: strong / stronger / strongest on sage. */
+/** The one visual break on sage: client stories, with strong / stronger / strongest bottom left. */
 export function Poster() {
   const p = copy.poster
   return (
-    <section aria-label="strong, stronger, strongest: client stories" className="bg-sage">
-      <div className="px-page mx-auto max-w-[1440px] py-12 lg:py-16">
-        <div className="flex flex-col-reverse gap-8 lg:grid lg:grid-cols-12 lg:items-center lg:gap-6">
-          <div className="lg:col-span-3">
-            <ButtonLink href="#intake" variant="dark" full className="lg:w-auto">
-              book your intro
-            </ButtonLink>
-          </div>
-          <div className="space-y-2 lg:col-span-8 lg:col-start-5">
-            {p.lines.map((l, i) => (
-              <RampHeadline key={l} as="p" text={l} from={100 + i * 200} to={900} className="text-[clamp(60px,17vw,96px)] lg:text-[clamp(96px,10vw,150px)]" />
-            ))}
-          </div>
-        </div>
-        <Stories />
+    <section aria-label="client stories: strong, stronger, strongest" className="bg-sage">
+      <div className="px-page mx-auto max-w-[1440px] py-14 lg:py-24">
+        <Stories
+          poster={
+            <div className="reveal-me">
+              <div className="space-y-1">
+                {p.lines.map((l, i) => (
+                  <RampHeadline key={l} as="p" text={l} from={100 + i * 200} to={900} className="text-[clamp(60px,17vw,96px)] lg:text-[clamp(64px,6vw,92px)]" />
+                ))}
+              </div>
+              <ButtonLink href="#intake" variant="dark" full className="mt-8 lg:w-auto">
+                book your intro
+              </ButtonLink>
+            </div>
+          }
+        />
       </div>
     </section>
   )

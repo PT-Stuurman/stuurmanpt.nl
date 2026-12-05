@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { RampHeadline } from '../components/RampHeadline'
 import { Eyebrow } from '../components/Eyebrow'
 import { copy } from '../content'
@@ -18,12 +18,12 @@ function Caption({ s }: { s: Story }) {
 }
 
 /** Client stories, quiet, inside the sage poster under strong / stronger / strongest. Quotes are verbatim. */
-export function Stories() {
+export function Stories({ poster }: { poster?: ReactNode }) {
   const c = copy.stories
   const [featured, ...rest] = c.items
   const [all, setAll] = useState(false)
   return (
-    <div id="stories" className="anchor mt-16 border-t border-black/25 pt-8 lg:mt-24 lg:pt-12">
+    <div id="stories" className="anchor">
       <div className="lg:grid lg:grid-cols-12 lg:gap-6">
         <div className="lg:col-span-3">
           <Eyebrow parts={c.eyebrow} />
@@ -40,24 +40,25 @@ export function Stories() {
         {rest.map((s, n) => (
           <figure
             key={s.name}
-            className={`reveal-me border-t border-black/25 pt-5 lg:col-span-4 ${n === 3 ? 'lg:col-start-5' : ''} ${!all && n >= 2 ? 'hidden md:block' : ''}`}
+            className={`reveal-me border-t border-black/25 pt-5 lg:col-span-4 ${!all && n >= 2 ? 'hidden md:block' : ''}`}
           >
             <RampHeadline as="p" text={s.result} from={300} to={800} className="text-[22px]" />
             <blockquote className="mt-3 text-[15px] text-black/80">“{s.quote}”</blockquote>
             <Caption s={s} />
           </figure>
         ))}
+        {rest.length > 2 && (
+          <button
+            type="button"
+            aria-expanded={all}
+            onClick={() => setAll(!all)}
+            className="label -mt-4 min-h-[44px] justify-self-start text-[14px] underline underline-offset-4 md:hidden"
+          >
+            {all ? c.less : c.more}
+          </button>
+        )}
+        {poster && <div className="mt-6 md:mt-0 md:self-end lg:col-span-4 lg:col-start-1 lg:row-start-2">{poster}</div>}
       </div>
-      {rest.length > 2 && (
-        <button
-          type="button"
-          aria-expanded={all}
-          onClick={() => setAll(!all)}
-          className="label mt-6 min-h-[44px] text-[14px] underline underline-offset-4 md:hidden"
-        >
-          {all ? c.less : c.more}
-        </button>
-      )}
     </div>
   )
 }

@@ -1,4 +1,4 @@
-import { LogoMain } from '../components/Logo'
+import { LogoStrengthMobility } from '../components/Logo'
 import { RampHeadline } from '../components/RampHeadline'
 import { ButtonLink } from '../components/Button'
 import { copy } from '../content'
@@ -28,7 +28,7 @@ export function NameTunnel() {
             </div>
           </div>
         </div>
-        <LogoMain className="mt-16 block h-auto w-full text-white lg:mt-24" />
+        <LogoStrengthMobility className="mt-16 block h-auto w-full text-white lg:mt-24" />
       </div>
     </section>
   )

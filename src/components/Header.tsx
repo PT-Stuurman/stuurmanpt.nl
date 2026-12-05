@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { LogoMain } from './Logo'
+import { LogoPt } from './Logo'
 import { ButtonLink } from './Button'
 import { contact, plans } from '../content'
 import { openPlan } from '../planEvents'
@@ -70,7 +70,7 @@ export function Header() {
       >
         <div className="mx-auto flex h-16 max-w-[1344px] items-center justify-between gap-4">
           <a href="#top" onClick={close} className="flex min-h-[44px] items-center" aria-label="stuurman pt, back to top">
-            <LogoMain className="h-[18px] w-auto lg:h-[22px]" title="stuurman" />
+            <LogoPt className="h-[26px] w-auto lg:h-[30px]" title="stuurman pt" />
           </a>
 
           <nav aria-label="main" className="hidden items-center gap-1 lg:flex">

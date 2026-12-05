@@ -16,10 +16,11 @@ export const contact = {
   street: 'Visseringstraat 33',
   city: 'Amsterdam',
   /**
-   * Cal.com booking link for the free intro, e.g. 'jaapstuurman/free-intro'.
-   * Empty = the site keeps the WhatsApp/email intake form. Set it and the booking calendar replaces the form.
+   * Google Calendar appointment schedule booking page for the free intro
+   * (Google Calendar: Create → Appointment schedule → Share → booking page link).
+   * Empty = no calendar step; the form still sends answers by WhatsApp or email.
    */
-  calLink: '',
+  bookingUrl: '',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Iconic+Studio+Visseringstraat+33+Amsterdam',
 }
 
@@ -233,9 +234,9 @@ export const copy = {
     eyebrow: ['intake', '2 minutes'],
     headline: 'book your intro',
     line: 'Jaap gets back to you within 24 hours by WhatsApp or email.',
-    /** Used instead of line/how once contact.calLink is set. */
-    calLine: 'Pick a time that suits you. It goes straight into my calendar.',
-    calHow: ['Pick a day and time.', 'Answer a few short questions.', 'Free intro and intake in the studio.'],
+    /** Used instead of line/how once contact.bookingUrl is set. */
+    calLine: 'Answer a few questions, then pick a time that suits you. It goes straight into my calendar.',
+    calHow: ['You fill in this form.', 'You pick a day and time in my calendar.', 'Free intro and intake in the studio.'],
     how: ['You fill in this form.', 'Jaap texts or emails within 24 hours.', 'Free intro and intake in the studio.'],
     privacy: 'I only use your details to contact you. Health questions wait for the intake, not this form.',
     healthNote: 'If yes, I do the health check (PAR-Q+) with you at your first session. Sometimes I ask your GP first.',

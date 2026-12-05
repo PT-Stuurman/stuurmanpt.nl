@@ -60,13 +60,8 @@ export function ThePlan() {
       </div>
 
       <div className="px-page mx-auto hidden max-w-[1440px] py-24 lg:block">
-        {/* Calm, uniform heading so the logo leads this section. */}
-        <div className="flex items-baseline justify-between gap-6 border-b border-black/15 pb-5">
-          <Eyebrow parts={t.eyebrow} />
-          <p className="label text-[28px] leading-tight">
-            {t.headline} <span className="text-black/55">{t.subline}</span>
-          </p>
-        </div>
+        {/* Just the eyebrow: the logo leads this section. */}
+        <Eyebrow parts={t.eyebrow} />
 
         <LogoPt className="mt-16 block h-auto w-full text-black" title="stuurman pt" />
 

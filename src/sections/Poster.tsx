@@ -21,9 +21,6 @@ export function Poster() {
             ))}
           </div>
         </div>
-        <p className="font-display mt-10 text-[22px] lg:mt-20 lg:text-right lg:text-[32px]" style={{ fontWeight: 300 }}>
-          {p.bottom}
-        </p>
         <Stories />
       </div>
     </section>

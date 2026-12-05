@@ -200,7 +200,6 @@ export const copy = {
   quote: 'Trained by Jaap. No tricks, just a plan that fits your week and makes you a step stronger every week.',
   poster: {
     lines: ['strong', 'stronger', 'strongest'],
-    bottom: 'between stimulus & response is space to grow.',
   },
   stories: {
     eyebrow: ['client stories', '6 clients'],

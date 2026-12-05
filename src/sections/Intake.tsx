@@ -1,8 +1,10 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { RampHeadline } from '../components/RampHeadline'
 import { Eyebrow } from '../components/Eyebrow'
 import { Button } from '../components/Button'
 import { copy, contact, type IntakePlan } from '../content'
+
+const Booking = lazy(() => import('../components/Booking'))
 
 const steps = ['you', 'goal', 'body', 'week'] as const
 const titles = ['who are you?', 'what is your goal?', 'your body', 'your week']
@@ -181,9 +183,9 @@ export function Intake() {
         <div className="lg:col-span-4">
           <Eyebrow parts={i.eyebrow} />
           <RampHeadline text={i.headline} className="mt-3 max-w-[6ch] text-[clamp(48px,13vw,64px)] lg:text-[clamp(80px,7.6vw,110px)]" />
-          <p className="mt-5 max-w-[320px] text-[15px] text-black/80">{i.line}</p>
+          <p className="mt-5 max-w-[320px] text-[15px] text-black/80">{contact.calLink ? i.calLine : i.line}</p>
           <ol className="mt-10 hidden space-y-3 text-[14px] lg:block">
-            {i.how.map((h, n) => (
+            {(contact.calLink ? i.calHow : i.how).map((h, n) => (
               <li key={h} className="flex gap-6">
                 <span className="eyebrow pt-0.5">0{n + 1}</span>
                 <span>{h}</span>
@@ -200,183 +202,191 @@ export function Intake() {
           </div>
         </div>
 
-        <div className="lg:col-span-7 lg:col-start-6">
-          {/* progress */}
-          <ol className="grid grid-cols-4 gap-2" aria-label="steps">
-            {steps.map((s, n) => (
-              <li key={s} aria-current={n === step ? 'step' : undefined}>
-                <div className="h-[3px] bg-black/15">
-                  <div className={`h-full origin-left bg-black transition-transform duration-500 ease-out ${n <= step || sent ? 'scale-x-100' : 'scale-x-0'}`} />
-                </div>
-                <p className={`mt-2 text-[12px] ${n === step ? 'font-medium' : 'text-black/50'}`}>
-                  0{n + 1} {s}
-                </p>
-              </li>
-            ))}
-          </ol>
-
-          {sent ? (
-            <div className="mt-10" role="status">
-              <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" className="mb-5 animate-[pop_0.5s_ease-out_both]">
-                <path d="M12 0H48V36L36 48H0V12Z" className="fill-sage" />
-                <path d="M14 25l7 7 14-15" fill="none" stroke="currentColor" strokeWidth="3" strokeDasharray="60" className="animate-[draw_0.5s_ease-out_0.35s_both]" />
-              </svg>
-              <RampHeadline as="h3" text="thank you" className="text-[48px]" animate />
-              <p className="mt-4 max-w-[420px] text-[15px]">
-                Your {sent === 'whatsapp' ? 'WhatsApp message' : 'email'} is ready to send. Press send in the app and Jaap gets back to you within 24 hours.
-              </p>
-              <button type="button" className="mt-6 min-h-[44px] text-[14px] underline underline-offset-4" onClick={() => setSent(null)}>
-                back to the form
-              </button>
-            </div>
-          ) : (
-            <form
-              noValidate
-              className="mt-8"
-              onSubmit={(e) => {
-                e.preventDefault()
-                if (step < 3) next()
-                else send('whatsapp')
-              }}
-            >
-              <div ref={titleRef} tabIndex={-1} className="outline-none">
-                <RampHeadline as="h3" text={titles[step]} className="text-[32px] lg:text-[40px]" from={300} />
-              </div>
-
-              <div key={step} className="mt-8 space-y-6 animate-[step-in_0.4s_cubic-bezier(0.2,0.7,0.2,1)]">
-                {step === 0 && (
-                  <>
-                    <Field id={fid('name')} label="name *" error={errors.name}>
-                      <input id={fid('name')} className={inputClass(errors.name)} autoComplete="name" placeholder="first and last name" value={f.name} onChange={(e) => set('name', e.target.value)} {...desc('name')} />
-                    </Field>
-                    <Field id={fid('phone')} label="phone *" error={errors.phone}>
-                      <input id={fid('phone')} className={inputClass(errors.phone)} type="tel" inputMode="tel" autoComplete="tel" placeholder="06 12 34 56 78" value={f.phone} onChange={(e) => set('phone', e.target.value)} {...desc('phone')} />
-                    </Field>
-                    <Field id={fid('email')} label="email *" error={errors.email}>
-                      <input id={fid('email')} className={inputClass(errors.email)} type="email" inputMode="email" autoComplete="email" placeholder="name@example.com" value={f.email} onChange={(e) => set('email', e.target.value)} {...desc('email')} />
-                    </Field>
-                    <Group id={fid('pref')} label="how should jaap contact you?" kind="radiogroup">
-                      {prefs.map((p) => (
-                        <Chip key={p} role="radio" active={f.pref === p} onClick={() => set('pref', p)}>
-                          {p}
-                        </Chip>
-                      ))}
-                    </Group>
-                  </>
-                )}
-
-                {step === 1 && (
-                  <>
-                    <Group id={fid('goals')} label="your goal *" error={errors.goals}>
-                      {goals.map((g) => (
-                        <Chip key={g} active={f.goals.includes(g)} onClick={() => toggle('goals', g)}>
-                          {g}
-                        </Chip>
-                      ))}
-                    </Group>
-                    <Field id={fid('twelve')} label="what do you want to be able to do in 3 months?">
-                      <textarea id={fid('twelve')} rows={4} className={`${inputClass()} h-auto py-3`} placeholder="for example: carry my kids up the stairs without back pain" value={f.twelve} onChange={(e) => set('twelve', e.target.value)} />
-                    </Field>
-                  </>
-                )}
-
-                {step === 2 && (
-                  <>
-                    <Group id={fid('discuss')} label="any injuries, pain or a medical condition? *" error={errors.discuss} kind="radiogroup">
-                      <Chip role="radio" active={f.discuss === 'no'} onClick={() => set('discuss', 'no')}>
-                        no
-                      </Chip>
-                      <Chip role="radio" active={f.discuss === 'yes'} onClick={() => set('discuss', 'yes')}>
-                        yes, i would like to discuss it
-                      </Chip>
-                    </Group>
-                    <p className="max-w-[460px] text-[13px] text-black/70">
-                      {f.discuss === 'yes' ? i.healthNote : 'No details here, please. I go through it with you in person.'}
-                    </p>
-                  </>
-                )}
-
-                {step === 3 && (
-                  <>
-                    <Group id={fid('experience')} label="experience *" error={errors.experience} kind="radiogroup">
-                      {experiences.map((x) => (
-                        <Chip key={x} role="radio" active={f.experience === x} onClick={() => set('experience', x)}>
-                          {x}
-                        </Chip>
-                      ))}
-                    </Group>
-                    <Group id={fid('when')} label="when suits you?">
-                      {whens.map((x) => (
-                        <Chip key={x} active={f.when.includes(x)} onClick={() => toggle('when', x)}>
-                          {x}
-                        </Chip>
-                      ))}
-                    </Group>
-                    <Group id={fid('plan')} label="which plan?" kind="radiogroup">
-                      {planOptions.map((x) => (
-                        <Chip key={x} role="radio" active={f.plan === x} onClick={() => set('plan', x)}>
-                          {x}
-                        </Chip>
-                      ))}
-                    </Group>
-                    <div>
-                      <label className="flex min-h-[44px] cursor-pointer items-start gap-3 text-[14px]">
-                        <input
-                          id={fid('consent')}
-                          type="checkbox"
-                          checked={f.consent}
-                          onChange={(e) => set('consent', e.target.checked)}
-                          className="mt-0.5 h-5 w-5 shrink-0 appearance-none border border-black bg-white checked:bg-black checked:[background-image:linear-gradient(45deg,transparent_45%,rgb(var(--colour-white))_45%,rgb(var(--colour-white))_55%,transparent_55%)]"
-                          {...desc('consent')}
-                        />
-                        <span>{i.consent}</span>
-                      </label>
-                      <FieldError id={`${fid('consent')}-err`} msg={errors.consent} />
-                    </div>
-                  </>
-                )}
-              </div>
-
-              <p className="mt-8 text-[12px] text-black/60">{i.privacy}</p>
-
-              <div className="mt-4 flex flex-col gap-3 lg:flex-row-reverse lg:justify-end">
-                {step < 3 ? (
-                  <Button type="submit" variant="dark" full className="lg:w-auto lg:min-w-[280px]" icon={<span aria-hidden="true">→</span>}>
-                    {nextLabels[step]}
-                  </Button>
-                ) : (
-                  <>
-                    <Button type="submit" full className="lg:w-auto lg:min-w-[240px]">
-                      send via whatsapp
-                    </Button>
-                    <Button type="button" variant="line" full className="lg:w-auto lg:min-w-[220px]" onClick={() => send('email')}>
-                      send by email
-                    </Button>
-                  </>
-                )}
-                {step > 0 && (
-                  <button type="button" onClick={() => setStep((s) => s - 1)} className="label flex min-h-[44px] items-center gap-2 text-[16px] lg:mr-4">
-                    <span aria-hidden="true">←</span> back
-                  </button>
-                )}
-              </div>
-
-              {step === 0 && (
-                <div className="mt-10 lg:hidden">
-                  <p className="eyebrow mb-2">rather go direct?</p>
-                  <div className="flex gap-2">
-                    <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noopener noreferrer" className="chamfer label flex min-h-[44px] flex-1 items-center px-4 text-[15px] [--cut:8px]">
-                      whatsapp
-                    </a>
-                    <a href={`mailto:${contact.email}`} className="chamfer-line label flex min-h-[44px] flex-1 items-center px-4 text-[15px]">
-                      email
-                    </a>
+        {contact.calLink ? (
+          <div className="lg:col-span-7 lg:col-start-6">
+            <Suspense fallback={<p className="py-20 text-[15px] text-black/60">Loading the calendar…</p>}>
+              <Booking calLink={contact.calLink} />
+            </Suspense>
+          </div>
+        ) : (
+          <div className="lg:col-span-7 lg:col-start-6">
+            {/* progress */}
+            <ol className="grid grid-cols-4 gap-2" aria-label="steps">
+              {steps.map((s, n) => (
+                <li key={s} aria-current={n === step ? 'step' : undefined}>
+                  <div className="h-[3px] bg-black/15">
+                    <div className={`h-full origin-left bg-black transition-transform duration-500 ease-out ${n <= step || sent ? 'scale-x-100' : 'scale-x-0'}`} />
                   </div>
+                  <p className={`mt-2 text-[12px] ${n === step ? 'font-medium' : 'text-black/50'}`}>
+                    0{n + 1} {s}
+                  </p>
+                </li>
+              ))}
+            </ol>
+
+            {sent ? (
+              <div className="mt-10" role="status">
+                <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" className="mb-5 animate-[pop_0.5s_ease-out_both]">
+                  <path d="M12 0H48V36L36 48H0V12Z" className="fill-sage" />
+                  <path d="M14 25l7 7 14-15" fill="none" stroke="currentColor" strokeWidth="3" strokeDasharray="60" className="animate-[draw_0.5s_ease-out_0.35s_both]" />
+                </svg>
+                <RampHeadline as="h3" text="thank you" className="text-[48px]" animate />
+                <p className="mt-4 max-w-[420px] text-[15px]">
+                  Your {sent === 'whatsapp' ? 'WhatsApp message' : 'email'} is ready to send. Press send in the app and Jaap gets back to you within 24 hours.
+                </p>
+                <button type="button" className="mt-6 min-h-[44px] text-[14px] underline underline-offset-4" onClick={() => setSent(null)}>
+                  back to the form
+                </button>
+              </div>
+            ) : (
+              <form
+                noValidate
+                className="mt-8"
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  if (step < 3) next()
+                  else send('whatsapp')
+                }}
+              >
+                <div ref={titleRef} tabIndex={-1} className="outline-none">
+                  <RampHeadline as="h3" text={titles[step]} className="text-[32px] lg:text-[40px]" from={300} />
                 </div>
-              )}
-            </form>
-          )}
-        </div>
+
+                <div key={step} className="mt-8 space-y-6 animate-[step-in_0.4s_cubic-bezier(0.2,0.7,0.2,1)]">
+                  {step === 0 && (
+                    <>
+                      <Field id={fid('name')} label="name *" error={errors.name}>
+                        <input id={fid('name')} className={inputClass(errors.name)} autoComplete="name" placeholder="first and last name" value={f.name} onChange={(e) => set('name', e.target.value)} {...desc('name')} />
+                      </Field>
+                      <Field id={fid('phone')} label="phone *" error={errors.phone}>
+                        <input id={fid('phone')} className={inputClass(errors.phone)} type="tel" inputMode="tel" autoComplete="tel" placeholder="06 12 34 56 78" value={f.phone} onChange={(e) => set('phone', e.target.value)} {...desc('phone')} />
+                      </Field>
+                      <Field id={fid('email')} label="email *" error={errors.email}>
+                        <input id={fid('email')} className={inputClass(errors.email)} type="email" inputMode="email" autoComplete="email" placeholder="name@example.com" value={f.email} onChange={(e) => set('email', e.target.value)} {...desc('email')} />
+                      </Field>
+                      <Group id={fid('pref')} label="how should jaap contact you?" kind="radiogroup">
+                        {prefs.map((p) => (
+                          <Chip key={p} role="radio" active={f.pref === p} onClick={() => set('pref', p)}>
+                            {p}
+                          </Chip>
+                        ))}
+                      </Group>
+                    </>
+                  )}
+
+                  {step === 1 && (
+                    <>
+                      <Group id={fid('goals')} label="your goal *" error={errors.goals}>
+                        {goals.map((g) => (
+                          <Chip key={g} active={f.goals.includes(g)} onClick={() => toggle('goals', g)}>
+                            {g}
+                          </Chip>
+                        ))}
+                      </Group>
+                      <Field id={fid('twelve')} label="what do you want to be able to do in 3 months?">
+                        <textarea id={fid('twelve')} rows={4} className={`${inputClass()} h-auto py-3`} placeholder="for example: carry my kids up the stairs without back pain" value={f.twelve} onChange={(e) => set('twelve', e.target.value)} />
+                      </Field>
+                    </>
+                  )}
+
+                  {step === 2 && (
+                    <>
+                      <Group id={fid('discuss')} label="any injuries, pain or a medical condition? *" error={errors.discuss} kind="radiogroup">
+                        <Chip role="radio" active={f.discuss === 'no'} onClick={() => set('discuss', 'no')}>
+                          no
+                        </Chip>
+                        <Chip role="radio" active={f.discuss === 'yes'} onClick={() => set('discuss', 'yes')}>
+                          yes, i would like to discuss it
+                        </Chip>
+                      </Group>
+                      <p className="max-w-[460px] text-[13px] text-black/70">
+                        {f.discuss === 'yes' ? i.healthNote : 'No details here, please. I go through it with you in person.'}
+                      </p>
+                    </>
+                  )}
+
+                  {step === 3 && (
+                    <>
+                      <Group id={fid('experience')} label="experience *" error={errors.experience} kind="radiogroup">
+                        {experiences.map((x) => (
+                          <Chip key={x} role="radio" active={f.experience === x} onClick={() => set('experience', x)}>
+                            {x}
+                          </Chip>
+                        ))}
+                      </Group>
+                      <Group id={fid('when')} label="when suits you?">
+                        {whens.map((x) => (
+                          <Chip key={x} active={f.when.includes(x)} onClick={() => toggle('when', x)}>
+                            {x}
+                          </Chip>
+                        ))}
+                      </Group>
+                      <Group id={fid('plan')} label="which plan?" kind="radiogroup">
+                        {planOptions.map((x) => (
+                          <Chip key={x} role="radio" active={f.plan === x} onClick={() => set('plan', x)}>
+                            {x}
+                          </Chip>
+                        ))}
+                      </Group>
+                      <div>
+                        <label className="flex min-h-[44px] cursor-pointer items-start gap-3 text-[14px]">
+                          <input
+                            id={fid('consent')}
+                            type="checkbox"
+                            checked={f.consent}
+                            onChange={(e) => set('consent', e.target.checked)}
+                            className="mt-0.5 h-5 w-5 shrink-0 appearance-none border border-black bg-white checked:bg-black checked:[background-image:linear-gradient(45deg,transparent_45%,rgb(var(--colour-white))_45%,rgb(var(--colour-white))_55%,transparent_55%)]"
+                            {...desc('consent')}
+                          />
+                          <span>{i.consent}</span>
+                        </label>
+                        <FieldError id={`${fid('consent')}-err`} msg={errors.consent} />
+                      </div>
+                    </>
+                  )}
+                </div>
+
+                <p className="mt-8 text-[12px] text-black/60">{i.privacy}</p>
+
+                <div className="mt-4 flex flex-col gap-3 lg:flex-row-reverse lg:justify-end">
+                  {step < 3 ? (
+                    <Button type="submit" variant="dark" full className="lg:w-auto lg:min-w-[280px]" icon={<span aria-hidden="true">→</span>}>
+                      {nextLabels[step]}
+                    </Button>
+                  ) : (
+                    <>
+                      <Button type="submit" full className="lg:w-auto lg:min-w-[240px]">
+                        send via whatsapp
+                      </Button>
+                      <Button type="button" variant="line" full className="lg:w-auto lg:min-w-[220px]" onClick={() => send('email')}>
+                        send by email
+                      </Button>
+                    </>
+                  )}
+                  {step > 0 && (
+                    <button type="button" onClick={() => setStep((s) => s - 1)} className="label flex min-h-[44px] items-center gap-2 text-[16px] lg:mr-4">
+                      <span aria-hidden="true">←</span> back
+                    </button>
+                  )}
+                </div>
+
+                {step === 0 && (
+                  <div className="mt-10 lg:hidden">
+                    <p className="eyebrow mb-2">rather go direct?</p>
+                    <div className="flex gap-2">
+                      <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noopener noreferrer" className="chamfer label flex min-h-[44px] flex-1 items-center px-4 text-[15px] [--cut:8px]">
+                        whatsapp
+                      </a>
+                      <a href={`mailto:${contact.email}`} className="chamfer-line label flex min-h-[44px] flex-1 items-center px-4 text-[15px]">
+                        email
+                      </a>
+                    </div>
+                  </div>
+                )}
+              </form>
+            )}
+          </div>
+        )}
       </div>
     </section>
   )

@@ -16,7 +16,7 @@ export const contact = {
   street: 'Visseringstraat 33',
   city: 'Amsterdam',
   /**
-   * Cal.com booking link for the free intro, e.g. 'jaapstuurman/free-intro'.
+   * Cal.com booking link for the free intro, e.g. 'jaap-stuurman-sksgta/free-intro'.
    * Empty = the site keeps the WhatsApp/email intake form. Set it and the booking calendar replaces the form.
    */
   calLink: '',

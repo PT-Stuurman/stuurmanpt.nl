@@ -40,7 +40,7 @@ export function Footer() {
           </a>
         </div>
         <p className="text-[12px] text-white/55 lg:col-span-12 lg:mt-10 lg:border-t lg:border-white/15 lg:pt-6">
-          © {new Date().getFullYear()} stuurman pt. all rights reserved · kvk {contact.kvk} · {contact.city} · photography: sunny jagesar
+          © {new Date().getFullYear()} Stuurman PT. All rights reserved · KVK {contact.kvk} · {contact.city} · Photography: Sunny Jagesar
         </p>
       </div>
     </footer>

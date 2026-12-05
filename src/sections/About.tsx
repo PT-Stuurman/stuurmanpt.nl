@@ -1,21 +1,28 @@
+import { useState } from 'react'
 import { RampHeadline } from '../components/RampHeadline'
 import { Eyebrow } from '../components/Eyebrow'
-import { copy, contact } from '../content'
+import { copy } from '../content'
 import { photo } from '../img'
 import { ButtonLink } from '../components/Button'
 
+/** Meet Jaap: photo plus a short intro. The rest of the story opens on request. */
+const SHORT = [0, 4]
+
 export function About() {
   const f = copy.founder
+  const [more, setMore] = useState(false)
+  const paras = f.story.paragraphs
+  const rest = paras.filter((_, i) => !SHORT.includes(i))
   return (
-    <section id="about" aria-label="about jaap" className="px-page mx-auto max-w-[1440px] py-14 lg:py-24">
+    <section id="about" aria-label="meet jaap" className="px-page mx-auto max-w-[1440px] py-14 lg:py-24">
       <Eyebrow parts={f.eyebrow} />
 
       <div id="story" className="anchor mt-6 grid gap-8 lg:grid-cols-12 lg:gap-6">
-        <div className="lg:sticky lg:top-24 lg:col-span-5 lg:self-start">
+        <div className="lg:col-span-5">
           <img
             {...photo('seated', [640, 1200, 1800])}
             sizes="(min-width: 1024px) 440px, 100vw"
-            alt="jaap stuurman, seated, in black and white"
+            alt="Jaap Stuurman, seated, in black and white"
             loading="lazy"
             width={1200}
             height={1799}
@@ -30,41 +37,30 @@ export function About() {
         <div className="lg:col-span-6 lg:col-start-7 lg:pt-6">
           <RampHeadline text={f.story.headline} className="text-[clamp(44px,12vw,56px)] lg:text-[clamp(56px,5vw,76px)]" />
           <div className="mt-6 max-w-[62ch] space-y-4 text-[16px] text-black/85 lg:mt-8">
-            {f.story.paragraphs.map((p) => (
-              <p key={p.slice(0, 24)}>{p}</p>
+            {SHORT.map((i) => (
+              <p key={i}>{paras[i]}</p>
             ))}
+            {more && (
+              <div id="story-more" className="space-y-4 animate-[fade-in_0.4s_ease-out]">
+                {rest.map((p) => (
+                  <p key={p.slice(0, 24)}>{p}</p>
+                ))}
+              </div>
+            )}
           </div>
-          <ButtonLink href="#intake" full className="mt-8 lg:w-auto">
+          <button
+            type="button"
+            aria-expanded={more}
+            aria-controls="story-more"
+            onClick={() => setMore((m) => !m)}
+            className="label mt-4 flex min-h-[44px] items-center gap-2 text-[16px]"
+          >
+            {more ? 'show less' : 'read my full story'}
+            <span aria-hidden="true" className={`transition-transform duration-200 ${more ? 'rotate-180' : ''}`}>↓</span>
+          </button>
+          <ButtonLink href="#intake" full className="mt-6 lg:w-auto">
             {f.story.cta}
           </ButtonLink>
-
-          <blockquote className="mt-12 border-l-2 border-cobalt pl-5">
-            <p className="font-display text-[22px] leading-snug lg:text-[28px] lg:leading-[1.15]" style={{ fontWeight: 300 }}>
-              {f.quote}
-            </p>
-          </blockquote>
-
-          <div id="approach" className="anchor mt-12">
-            <RampHeadline as="h3" text="approach" className="text-[40px] lg:text-[56px]" />
-            <ol className="mt-4">
-              {f.approach.map((step, i) => (
-                <li key={step} className="flex gap-6 border-b border-black/15 py-3 text-[15px]">
-                  <span className="eyebrow pt-0.5">0{i + 1}</span>
-                  <span>{step}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          <div id="studio" className="anchor mt-12">
-            <RampHeadline as="h3" text="the studio" className="text-[40px] lg:text-[56px]" />
-            <p className="mt-4 text-[15px] text-black/80">
-              one on one at {contact.studio}, {contact.street} in amsterdam west.{' '}
-              <a href={contact.mapsUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
-                open in maps →
-              </a>
-            </p>
-          </div>
         </div>
       </div>
     </section>

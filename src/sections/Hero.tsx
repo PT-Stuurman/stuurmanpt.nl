@@ -31,6 +31,7 @@ export function Hero() {
           <div className="max-w-[360px]">
             <Eyebrow parts={h.eyebrow} className="mb-3 !opacity-80" />
             <p className="text-[16px] text-white/90">{h.line}</p>
+            <p className="mt-3 text-[14px] font-medium text-sage">{h.badge}</p>
             <div className="mt-6 flex flex-col gap-2 lg:flex-row lg:items-center lg:gap-6">
               <ButtonLink href="#intake" full className="lg:w-auto lg:min-w-[260px]">
                 book your intro

@@ -1,12 +1,11 @@
 import { Header } from './components/Header'
 import { Hero } from './sections/Hero'
-import { Mission } from './sections/Mission'
 import { Plans } from './sections/Plans'
 import { NameTunnel } from './sections/NameTunnel'
 import { ThePlan } from './sections/ThePlan'
 import { About } from './sections/About'
-import { Quote } from './sections/Quote'
 import { Poster } from './sections/Poster'
+import { Faq } from './sections/Faq'
 import { Intake } from './sections/Intake'
 import { Footer } from './sections/Footer'
 import { useEffect } from 'react'
@@ -22,13 +21,12 @@ export default function App() {
       <Header />
       <main id="main">
         <Hero />
-        <Plans />
-        <Mission />
-        <NameTunnel />
-        <ThePlan />
         <About />
-        <Quote />
+        <ThePlan />
+        <NameTunnel />
+        <Plans />
         <Poster />
+        <Faq />
         <Intake />
       </main>
       <Footer />

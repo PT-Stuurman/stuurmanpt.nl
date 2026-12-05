@@ -12,18 +12,18 @@ const waText = encodeURIComponent('hi jaap, i would like to book my free intro.'
 const items: Item[] = [
   { label: 'home', href: '#top', subs: [] },
   {
-    label: 'plans',
-    href: '#plans',
-    subs: plans.map((p) => ({ label: p.name, href: `#plan-${p.id}`, onClick: () => openPlan(p.id) })),
-  },
-  {
     label: 'about jaap',
     href: '#about',
     subs: [
       { label: 'my story', href: '#story' },
-      { label: 'approach', href: '#approach' },
-      { label: 'the studio', href: '#studio' },
+      { label: 'how i work', href: '#how' },
+      { label: 'faq', href: '#faq' },
     ],
+  },
+  {
+    label: 'plans',
+    href: '#plans',
+    subs: plans.map((p) => ({ label: p.name, href: `#plan-${p.id}`, onClick: () => openPlan(p.id) })),
   },
   {
     label: 'contact',

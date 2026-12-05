@@ -35,17 +35,17 @@ type Errors = Partial<Record<keyof Form, string>>
 function validate(step: number, f: Form): Errors {
   const e: Errors = {}
   if (step === 0) {
-    if (f.name.trim().split(/\s+/).filter(Boolean).length < 1 || f.name.trim().length < 2) e.name = 'enter your name'
+    if (f.name.trim().split(/\s+/).filter(Boolean).length < 1 || f.name.trim().length < 2) e.name = 'Enter your name'
     const digits = f.phone.replace(/\D/g, '')
     const ok = (digits.startsWith('0') && digits.length === 10) || (digits.startsWith('31') && digits.length === 11) || (f.phone.trim().startsWith('+') && digits.length >= 8 && digits.length <= 15)
-    if (!ok) e.phone = 'enter a full number, 10 digits'
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) e.email = 'enter an email address like name@example.com'
+    if (!ok) e.phone = 'Enter a full number, 10 digits'
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) e.email = 'Enter an email address like name@example.com'
   }
-  if (step === 1 && f.goals.length === 0) e.goals = 'pick at least one goal'
-  if (step === 2 && !f.discuss) e.discuss = 'choose no or yes'
+  if (step === 1 && f.goals.length === 0) e.goals = 'Pick at least one goal'
+  if (step === 2 && !f.discuss) e.discuss = 'Choose no or yes'
   if (step === 3) {
-    if (!f.experience) e.experience = 'choose your experience'
-    if (!f.consent) e.consent = 'tick the box so jaap may contact you'
+    if (!f.experience) e.experience = 'Choose your experience'
+    if (!f.consent) e.consent = 'Tick the box so Jaap may contact you'
   }
   return e
 }
@@ -193,7 +193,7 @@ export function Intake() {
           <div className="mt-10 hidden text-[13px] lg:block">
             <p className="eyebrow mb-2">rather go direct?</p>
             <p>
-              whatsapp {contact.phoneDisplay}
+              WhatsApp {contact.phoneDisplay}
               <br />
               {contact.email}
             </p>
@@ -223,7 +223,7 @@ export function Intake() {
               </svg>
               <RampHeadline as="h3" text="thank you" className="text-[48px]" animate />
               <p className="mt-4 max-w-[420px] text-[15px]">
-                your {sent === 'whatsapp' ? 'whatsapp message' : 'email'} is ready to send. press send in the app and jaap gets back to you within 24 hours.
+                Your {sent === 'whatsapp' ? 'WhatsApp message' : 'email'} is ready to send. Press send in the app and Jaap gets back to you within 24 hours.
               </p>
               <button type="button" className="mt-6 min-h-[44px] text-[14px] underline underline-offset-4" onClick={() => setSent(null)}>
                 back to the form
@@ -291,7 +291,7 @@ export function Intake() {
                       </Chip>
                     </Group>
                     <p className="max-w-[460px] text-[13px] text-black/70">
-                      {f.discuss === 'yes' ? i.healthNote : 'no details here, please. i go through it with you in person.'}
+                      {f.discuss === 'yes' ? i.healthNote : 'No details here, please. I go through it with you in person.'}
                     </p>
                   </>
                 )}

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { RampHeadline } from '../components/RampHeadline'
 import { Eyebrow } from '../components/Eyebrow'
 import { Button } from '../components/Button'
-import { copy, planFilters, plans, type Plan, type PlanGroup } from '../content'
+import { copy, plans, type Plan } from '../content'
 import { choosePlan } from '../planEvents'
 
 function Bullets({ items, dark }: { items: string[]; dark?: boolean }) {
@@ -107,7 +107,6 @@ function Sheet({ plan, onClose }: { plan: Plan; onClose: () => void }) {
 }
 
 export function Plans() {
-  const [filter, setFilter] = useState<'all' | PlanGroup>('all')
   const [sheet, setSheet] = useState<Plan | null>(null)
   const p = copy.plans
   const featured = plans.find((x) => x.featured)!
@@ -128,7 +127,7 @@ export function Plans() {
     return () => window.removeEventListener('plan:open', onOpen)
   }, [])
 
-  const shown = plans.filter((x) => filter === 'all' || x.group === filter)
+  const shown = [...plans]
   // Desktop order follows the mockup: featured plan in the top-right slot.
   const desktopOrder = ['1-on-1-session', 'duo-training', '12-week-plan', 'online-coaching']
   shown.sort((a, b) => desktopOrder.indexOf(a.id) - desktopOrder.indexOf(b.id))
@@ -145,23 +144,7 @@ export function Plans() {
 
       {/* Desktop catalogue */}
       <div className="hidden lg:block">
-        <div role="group" aria-label="filter plans" className="mt-10 flex flex-wrap gap-2">
-          {planFilters.map((f) => {
-            const active = filter === f.id
-            return (
-              <button
-                key={f.id}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setFilter(f.id)}
-                className={`label h-11 px-5 text-[15px] ${active ? 'chamfer text-white [--cut:8px] [--fill:var(--colour-black)]' : 'chamfer-line'}`}
-              >
-                {f.label}
-              </button>
-            )
-          })}
-        </div>
-        <div className="mt-8 grid grid-cols-2 gap-5 xl:grid-cols-4">
+        <div className="mt-10 grid grid-cols-2 gap-5 xl:grid-cols-4">
           {shown.map((plan) => (
             <PlanCard key={plan.id} plan={plan} />
           ))}

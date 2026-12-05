@@ -20,7 +20,7 @@ Put this file in the root of the website repo. Copy the `context/` folder next t
 - **No hex values in components.** Colours come from tokens only.
 - **No rounded corners.** `border-radius: 0`. Buttons, cards, chips and inputs use the 45° chamfer via `clip-path` or SVG paths from `shapes.ts`.
 - **Sage and sand never sit together.** The website uses white, black, sage and cobalt.
-- **All website text lowercase**, in English. Never `text-transform: uppercase` on the website.
+- **Headlines, labels, buttons and menu lowercase; body text in sentence case** (Jaap, 2026-12-05: capitalise sentence starts, "I", and names like Jaap, Amsterdam, Iconic Studio, NSCA). English. Never `text-transform: uppercase` on the website.
 - **The wordmark is the SVG.** Never type "stuurman" as a heading in its place.
 - **Headlines 32 px and up get the weight ramp.** Build a `<RampHeadline text="..." />` component: split into letters, map each non-space letter to Archivo weight 100 → 900 in even steps, `line-height: 0.92`. Keep it accessible: put the full text in an `aria-label` and set `aria-hidden` on the letter spans.
 - **No stretched or squashed text.** Use Archivo Narrow for condensed labels.

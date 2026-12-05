@@ -31,7 +31,7 @@ function Plate({ letter, light }: { letter: string; light?: boolean }) {
 export function ThePlan() {
   const t = copy.thePlan
   return (
-    <section aria-label="the stuurman plan" className="lg:bg-sand">
+    <section id="how" aria-label="the stuurman plan" className="lg:bg-sand">
       {/* Mobile: black half for strength, sage half for mobility (sized to their text). */}
       <div className="grid lg:hidden">
         <div className="on-dark bg-black px-page py-12 text-white">

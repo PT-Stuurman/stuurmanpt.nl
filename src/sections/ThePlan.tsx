@@ -1,8 +1,7 @@
 import { RampHeadline } from '../components/RampHeadline'
 import { Eyebrow } from '../components/Eyebrow'
-import { LogoMain } from '../components/Logo'
+import { LogoPt } from '../components/Logo'
 import { copy } from '../content'
-import { cut } from '../shapes'
 
 function BlockText({ part, className = '' }: { part: 'strength' | 'mobility'; className?: string }) {
   const m = copy.thePlan[part]
@@ -61,26 +60,15 @@ export function ThePlan() {
       </div>
 
       <div className="px-page mx-auto hidden max-w-[1440px] py-24 lg:block">
-        <div className="lg:grid lg:grid-cols-12 lg:gap-6">
-          <Eyebrow parts={t.eyebrow} className="lg:col-span-4" />
-          <div className="lg:col-span-6 lg:col-start-7">
-            <RampHeadline text={t.headline} className="text-[clamp(72px,7vw,110px)]" />
-            <p className="label mt-4 text-[28px]">{t.subline}</p>
-          </div>
+        {/* Calm, uniform heading so the logo leads this section. */}
+        <div className="flex items-baseline justify-between gap-6 border-b border-black/15 pb-5">
+          <Eyebrow parts={t.eyebrow} />
+          <p className="label text-[28px] leading-tight">
+            {t.headline} <span className="text-black/55">{t.subline}</span>
+          </p>
         </div>
 
-        <div className="relative mt-32 hidden lg:block" aria-hidden="true">
-          <LogoMain className="h-auto w-full text-cobalt" title="" />
-          <svg viewBox="0 0 290 210" className="absolute left-[44%] top-[-30%] w-[21%] text-black">
-            <path d={cut.sptBlock} fill="currentColor" />
-            <text x="150" y="150" textAnchor="middle" className="font-display" fontWeight={900} fontSize="150" fill="currentColor" style={{ fill: 'rgb(var(--colour-white))' }}>
-              S
-            </text>
-            <text x="235" y="70" textAnchor="middle" className="font-display" fontWeight={900} fontSize="44" style={{ fill: 'rgb(var(--colour-white))' }}>
-              PT
-            </text>
-          </svg>
-        </div>
+        <LogoPt className="mt-16 block h-auto w-full text-cobalt" title="stuurman pt" />
 
         <div className="mt-10 grid gap-8 lg:mt-20 lg:grid-cols-2 lg:gap-6">
           <div className="on-dark bg-cobalt p-12 text-white">

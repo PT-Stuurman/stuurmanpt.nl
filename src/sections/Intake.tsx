@@ -59,7 +59,7 @@ function message(f: Form) {
     `email: ${f.email}`,
     `contact me by: ${f.pref}`,
     `goal: ${f.goals.join(', ')}`,
-    f.twelve ? `in 12 weeks: ${f.twelve}` : '',
+    f.twelve ? `in 3 months: ${f.twelve}` : '',
     `discuss injuries or a condition in person: ${f.discuss}`,
     `experience: ${f.experience}`,
     f.when.length ? `when: ${f.when.join(', ')}` : '',
@@ -274,7 +274,7 @@ export function Intake() {
                         </Chip>
                       ))}
                     </Group>
-                    <Field id={fid('twelve')} label="what do you want to do in 12 weeks?">
+                    <Field id={fid('twelve')} label="what do you want to be able to do in 3 months?">
                       <textarea id={fid('twelve')} rows={4} className={`${inputClass()} h-auto py-3`} placeholder="for example: carry my kids up the stairs without back pain" value={f.twelve} onChange={(e) => set('twelve', e.target.value)} />
                     </Field>
                   </>

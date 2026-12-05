@@ -37,7 +37,7 @@ export type Plan = {
 
 export const plans: Plan[] = [
   {
-    id: '12-week-plan',
+    id: '2-per-week',
     name: '2 or more sessions per week',
     price: '€ 95',
     priceNote: 'including vat, per session',
@@ -129,7 +129,7 @@ export const copy = {
     sheetFootnote: 'Intro first? It is free.',
   },
   thePlan: {
-    eyebrow: ['the stuurman plan', '12 weeks'],
+    eyebrow: ['the stuurman plan', '3 or 6 months'],
     /** Ramp headline kept to 4 words (brand rule: 2 to 5); the rest of the line sits underneath. */
     headline: 'a plan that grows',
     subline: 'with you, week by week.',

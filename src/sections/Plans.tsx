@@ -129,7 +129,7 @@ export function Plans() {
 
   const shown = [...plans]
   // Desktop order follows the mockup: featured plan in the top-right slot.
-  const desktopOrder = ['1-on-1-session', 'duo-training', '12-week-plan', 'online-coaching']
+  const desktopOrder = ['1-on-1-session', 'duo-training', '2-per-week', 'online-coaching']
   shown.sort((a, b) => desktopOrder.indexOf(a.id) - desktopOrder.indexOf(b.id))
 
   return (

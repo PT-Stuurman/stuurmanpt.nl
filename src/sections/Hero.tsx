@@ -10,12 +10,12 @@ export function Hero() {
     <section id="top" className="on-dark relative -mt-16 overflow-hidden bg-black text-white">
       <img
         {...photo('standing', [640, 1200, 1800])}
-        sizes="100vw"
+        sizes="(min-width: 1024px) 66vw, 100vw"
         alt="jaap stuurman, personal trainer, in the studio"
         width={1200}
         height={1799}
         fetchPriority="high"
-        className="photo hero-zoom absolute inset-0 h-full w-full object-cover object-[50%_12%] opacity-70 lg:object-[50%_4%] lg:opacity-100"
+        className="photo hero-zoom absolute inset-0 h-full w-full object-cover object-[50%_12%] opacity-70 lg:left-auto lg:right-0 lg:w-[66%] lg:object-[50%_8%] lg:opacity-100 lg:[mask-image:linear-gradient(to_right,transparent,black_35%)]"
       />
       <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-black/40 lg:bg-gradient-to-r lg:from-black/90 lg:via-black/45 lg:to-black/0" />
 
@@ -31,7 +31,7 @@ export function Hero() {
           <div className="max-w-[360px]">
             <Eyebrow parts={h.eyebrow} className="mb-3 !opacity-80" />
             <p className="text-[16px] text-white/90">{h.line}</p>
-            <p className="mt-3 text-[14px] font-medium text-sage">{h.badge}</p>
+            <p className="mt-3 text-[14px] font-medium text-sage lg:whitespace-nowrap">{h.badge}</p>
             <div className="mt-6 flex flex-col gap-2 lg:flex-row lg:items-center lg:gap-6">
               <ButtonLink href="#intake" full className="lg:w-auto lg:min-w-[260px]">
                 book your intro

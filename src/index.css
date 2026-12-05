@@ -80,11 +80,34 @@
     font-family: var(--font-narrow);
     font-weight: 700;
   }
+  /* Micro-animations. All off under prefers-reduced-motion (see base layer); reveals are never added then. */
+  .reveal { opacity: 0; }
+  .reveal.is-in { opacity: 1; animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) both; }
+  .letter-in { display: inline-block; animation: letter-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .load-rise { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) both; }
+  .hero-zoom { animation: slow-zoom 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .img-fade { opacity: 0; transition: opacity 0.6s ease-out; }
+  .img-fade.is-loaded { opacity: 1; }
+  .link-grow {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 0.3s ease-out;
+  }
+  .link-grow:hover, .link-grow:focus-visible { background-size: 100% 1px; }
   .photo {
     background: rgb(var(--colour-photo-fallback));
     filter: grayscale(1) contrast(1.08);
   }
 }
+
+@keyframes rise { from { opacity: 0; translate: 0 28px; } to { opacity: 1; translate: 0 0; } }
+@keyframes letter-in { from { opacity: 0; translate: 0 0.3em; } to { opacity: 1; translate: 0 0; } }
+@keyframes slow-zoom { from { scale: 1.08; } to { scale: 1; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sheet-up { from { translate: 0 100%; } to { translate: 0 0; } }
+@keyframes step-in { from { opacity: 0; translate: 32px 0; } to { opacity: 1; translate: 0 0; } }
+@keyframes shake { 0%, 100% { translate: 0 0; } 20% { translate: -5px 0; } 40% { translate: 5px 0; } 60% { translate: -3px 0; } 80% { translate: 2px 0; } }
+@keyframes draw { from { stroke-dashoffset: 60; } to { stroke-dashoffset: 0; } }
+@keyframes pop { 0% { scale: 0.6; opacity: 0; } 70% { scale: 1.08; opacity: 1; } 100% { scale: 1; } }
 
 @layer utilities {
   .px-page { padding-left: 20px; padding-right: 20px; }

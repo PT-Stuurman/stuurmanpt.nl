@@ -14,15 +14,18 @@ type Common = { variant?: Variant; icon?: ReactNode; full?: boolean; size?: 'md'
 function classes(variant: Variant, full?: boolean, size: 'md' | 'lg' = 'lg') {
   return [
     fills[variant],
-    'label inline-flex items-center justify-between gap-6 px-5 text-[17px] select-none',
+    'group label inline-flex items-center justify-between gap-6 px-5 text-[17px] select-none',
     size === 'lg' ? 'min-h-[56px]' : 'min-h-[44px] text-[15px]',
     full ? 'w-full' : '',
-    'transition-transform active:translate-y-px',
+    'transition-[transform,filter] duration-150 ease-out hover:brightness-[1.06] active:scale-[0.97]',
   ].join(' ')
 }
 
 export const Arrow = ({ dir = 'se' }: { dir?: 'se' | 'e' | 's' }) => (
-  <span aria-hidden="true" className="font-ui font-medium">
+  <span
+    aria-hidden="true"
+    className={`font-ui font-medium transition-transform duration-200 ease-out ${dir === 'se' ? 'group-hover:translate-x-0.5 group-hover:translate-y-0.5' : dir === 'e' ? 'group-hover:translate-x-1' : 'group-hover:translate-y-1'}`}
+  >
     {dir === 'se' ? '↘' : dir === 'e' ? '→' : '↓'}
   </span>
 )

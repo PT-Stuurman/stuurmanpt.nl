@@ -15,18 +15,19 @@ export function Hero() {
         width={1200}
         height={1799}
         fetchPriority="high"
-        className="photo absolute inset-0 h-full w-full object-cover object-[50%_12%] opacity-70 lg:object-[50%_4%] lg:opacity-100"
+        className="photo hero-zoom absolute inset-0 h-full w-full object-cover object-[50%_12%] opacity-70 lg:object-[50%_4%] lg:opacity-100"
       />
       <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-black/40 lg:bg-gradient-to-r lg:from-black/90 lg:via-black/45 lg:to-black/0" />
 
       <div className="px-page relative mx-auto flex min-h-[640px] max-w-[1440px] flex-col pb-10 pt-28 lg:min-h-[820px] lg:pb-12 lg:pt-40">
         <RampHeadline
           as="h1"
+          animate
           text={h.headline}
           className="max-w-[9ch] text-[clamp(64px,17vw,88px)] lg:max-w-[8.5ch] lg:text-[clamp(96px,10.4vw,150px)]"
         />
 
-        <div className="mt-auto grid gap-8 pt-16 lg:grid-cols-[1fr_auto] lg:items-end">
+        <div className="load-rise mt-auto grid gap-8 pt-16 [--d:700ms] lg:grid-cols-[1fr_auto] lg:items-end">
           <div className="max-w-[360px]">
             <Eyebrow parts={h.eyebrow} className="mb-3 !opacity-80" />
             <p className="text-[16px] text-white/90">{h.line}</p>

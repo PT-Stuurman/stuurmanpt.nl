@@ -75,8 +75,8 @@ export function Header() {
 
           <nav aria-label="main" className="hidden items-center gap-1 lg:flex">
             {items.slice(1).map((it) => (
-              <a key={it.label} href={it.href} className="label px-3 py-3 text-[16px] text-white/80 hover:text-white">
-                {it.label}
+              <a key={it.label} href={it.href} className="label px-3 py-3 text-[16px] text-white/80 transition-colors hover:text-white">
+                <span className="link-grow pb-0.5">{it.label}</span>
               </a>
             ))}
           </nav>
@@ -110,13 +110,13 @@ export function Header() {
       </header>
 
       {open && (
-        <div id="menu" role="dialog" aria-modal="true" aria-label="menu" className="on-dark fixed inset-0 top-16 z-30 flex flex-col bg-black text-white lg:hidden">
+        <div id="menu" role="dialog" aria-modal="true" aria-label="menu" className="on-dark fixed inset-0 top-16 z-30 flex flex-col bg-black text-white animate-[fade-in_0.25s_ease-out] lg:hidden">
           <ul className="flex-1 overflow-y-auto px-page pt-2">
-            {items.map((it) => {
+            {items.map((it, n) => {
               const isOpen = section === it.label
               const hasSubs = it.subs.length > 0
               return (
-                <li key={it.label} className="border-b border-white/15">
+                <li key={it.label} className="load-rise border-b border-white/15" style={{ ['--d' as string]: `${60 + n * 60}ms` }}>
                   {hasSubs ? (
                     <button
                       type="button"
@@ -137,7 +137,7 @@ export function Header() {
                     </a>
                   )}
                   {hasSubs && isOpen && (
-                    <ul className="pb-3">
+                    <ul className="pb-3 animate-[fade-in_0.3s_ease-out]">
                       {it.subs.map((s) => (
                         <li key={s.label}>
                           <a

@@ -23,7 +23,7 @@ function PlanCard({ plan }: { plan: Plan }) {
   return (
     <article
       id={`plan-${plan.id}`}
-      className={`anchor flex flex-col p-6 lg:p-7 ${dark ? 'chamfer on-dark text-white [--cut:18px] [--fill:var(--colour-black)]' : 'chamfer-line [--cut:18px]'}`}
+      className={`anchor flex flex-col p-6 transition-transform duration-300 ease-out hover:-translate-y-1.5 lg:p-7 ${dark ? 'chamfer on-dark text-white [--cut:18px] [--fill:var(--colour-black)]' : 'chamfer-line [--cut:18px]'}`}
     >
       <p className="eyebrow flex justify-between">
         <span>{plan.tag}</span>
@@ -60,14 +60,14 @@ function Sheet({ plan, onClose }: { plan: Plan; onClose: () => void }) {
     }
   }, [onClose])
   return (
-    <div className="fixed inset-0 z-50 flex items-end bg-black/50" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-end bg-black/50 animate-[fade-in_0.25s_ease-out]" onClick={onClose}>
       <div
         ref={ref}
         tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-labelledby="sheet-title"
-        className="pb-safe max-h-[88vh] w-full overflow-y-auto bg-white px-5 pt-3 outline-none"
+        className="pb-safe max-h-[88vh] w-full overflow-y-auto bg-white px-5 pt-3 outline-none animate-[sheet-up_0.4s_cubic-bezier(0.2,0.8,0.2,1)]"
         onClick={(e) => e.stopPropagation()}
       >
         <div aria-hidden="true" className="mx-auto mb-4 h-1 w-10 bg-black/25" />
@@ -182,7 +182,7 @@ export function Plans() {
                     <button
                       type="button"
                       onClick={() => setSheet(plan)}
-                      className="flex min-h-[64px] w-full items-center gap-3 py-3 text-left"
+                      className="group flex min-h-[64px] w-full items-center gap-3 py-3 text-left transition-colors active:bg-black/5"
                       aria-haspopup="dialog"
                     >
                       <span className="flex-1">
@@ -190,7 +190,7 @@ export function Plans() {
                         <span className="block text-[13px] text-black/60">{plan.sub}</span>
                       </span>
                       <span className="label whitespace-nowrap text-[18px]">{plan.price}</span>
-                      <span aria-hidden="true" className="text-[18px]">›</span>
+                      <span aria-hidden="true" className="text-[18px] transition-transform duration-200 group-hover:translate-x-1">›</span>
                     </button>
                   </li>
                 )

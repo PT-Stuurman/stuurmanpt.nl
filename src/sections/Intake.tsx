@@ -76,7 +76,7 @@ function Chip({ active, children, onClick, role = 'checkbox' }: { active: boolea
       role={role}
       aria-checked={active}
       onClick={onClick}
-      className={`label min-h-[44px] px-4 text-[15px] ${active ? 'chamfer text-white [--cut:8px] [--fill:var(--colour-black)]' : 'chamfer-line'}`}
+      className={`label min-h-[44px] px-4 text-[15px] transition-transform duration-150 active:scale-95 ${active ? 'chamfer text-white [--cut:8px] [--fill:var(--colour-black)]' : 'chamfer-line'}`}
     >
       {children}
     </button>
@@ -86,7 +86,7 @@ function Chip({ active, children, onClick, role = 'checkbox' }: { active: boolea
 function FieldError({ id, msg }: { id: string; msg?: string }) {
   if (!msg) return null
   return (
-    <p id={id} className="mt-1.5 flex items-center gap-1.5 text-[13px] text-cobalt">
+    <p id={id} className="mt-1.5 flex items-center gap-1.5 text-[13px] text-cobalt animate-[shake_0.4s_ease-out]">
       <span aria-hidden="true">⚠</span>
       {msg}
     </p>
@@ -205,7 +205,9 @@ export function Intake() {
           <ol className="grid grid-cols-4 gap-2" aria-label="steps">
             {steps.map((s, n) => (
               <li key={s} aria-current={n === step ? 'step' : undefined}>
-                <div className={`h-[3px] ${n <= step ? 'bg-black' : 'bg-black/15'}`} />
+                <div className="h-[3px] bg-black/15">
+                  <div className={`h-full origin-left bg-black transition-transform duration-500 ease-out ${n <= step || sent ? 'scale-x-100' : 'scale-x-0'}`} />
+                </div>
                 <p className={`mt-2 text-[12px] ${n === step ? 'font-medium' : 'text-black/50'}`}>
                   0{n + 1} {s}
                 </p>
@@ -215,7 +217,11 @@ export function Intake() {
 
           {sent ? (
             <div className="mt-10" role="status">
-              <RampHeadline as="h3" text="thank you" className="text-[48px]" />
+              <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" className="mb-5 animate-[pop_0.5s_ease-out_both]">
+                <path d="M12 0H48V36L36 48H0V12Z" className="fill-sage" />
+                <path d="M14 25l7 7 14-15" fill="none" stroke="currentColor" strokeWidth="3" strokeDasharray="60" className="animate-[draw_0.5s_ease-out_0.35s_both]" />
+              </svg>
+              <RampHeadline as="h3" text="thank you" className="text-[48px]" animate />
               <p className="mt-4 max-w-[420px] text-[15px]">
                 your {sent === 'whatsapp' ? 'whatsapp message' : 'email'} is ready to send. press send in the app and jaap gets back to you within 24 hours.
               </p>
@@ -237,7 +243,7 @@ export function Intake() {
                 <RampHeadline as="h3" text={titles[step]} className="text-[32px] lg:text-[40px]" from={300} />
               </div>
 
-              <div className="mt-8 space-y-6">
+              <div key={step} className="mt-8 space-y-6 animate-[step-in_0.4s_cubic-bezier(0.2,0.7,0.2,1)]">
                 {step === 0 && (
                   <>
                     <Field id={fid('name')} label="name *" error={errors.name}>

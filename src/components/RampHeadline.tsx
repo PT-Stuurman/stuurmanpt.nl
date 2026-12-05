@@ -7,10 +7,12 @@ type Props = {
   /** Lightest and heaviest weight. Defaults to the full ramp, Thin to Black. */
   from?: number
   to?: number
+  /** Letters rise in one by one on load (hero). */
+  animate?: boolean
 }
 
 /** Every letter gets stronger: Archivo weight ramps from 100 to 900 across the line. */
-export function RampHeadline({ text, as: Tag = 'h2', className = '', from = 100, to = 900 }: Props) {
+export function RampHeadline({ text, as: Tag = 'h2', className = '', from = 100, to = 900, animate = false }: Props) {
   const letters = text.replace(/\s/g, '').length
   let i = 0
   const weight = () => {
@@ -25,7 +27,7 @@ export function RampHeadline({ text, as: Tag = 'h2', className = '', from = 100,
         <span key={w} aria-hidden="true">
           <span className="inline-block whitespace-nowrap">
             {[...word].map((ch, c) => (
-              <span key={c} style={{ fontWeight: weight() }}>
+              <span key={c} className={animate ? 'letter-in' : undefined} style={{ fontWeight: weight(), ...(animate ? { animationDelay: `${150 + i * 35}ms` } : {}) }}>
                 {ch}
               </span>
             ))}

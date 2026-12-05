@@ -19,7 +19,7 @@ export const contact = {
    * Cal.com booking link for the free intro, e.g. 'jaap-stuurman-sksgta/free-intro'.
    * Empty = the site keeps the WhatsApp/email intake form. Set it and the booking calendar replaces the form.
    */
-  calLink: '',
+  calLink: 'jaap-stuurman-sksgta/free-intro',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Iconic+Studio+Visseringstraat+33+Amsterdam',
 }
 

@@ -1,12 +1,13 @@
 import { RampHeadline } from '../components/RampHeadline'
 import { ButtonLink } from '../components/Button'
 import { copy } from '../content'
+import { Stories } from './Stories'
 
 /** The one visual break: strong / stronger / strongest on sage. */
 export function Poster() {
   const p = copy.poster
   return (
-    <section aria-label="strong, stronger, strongest" className="bg-sage">
+    <section aria-label="strong, stronger, strongest: client stories" className="bg-sage">
       <div className="px-page mx-auto max-w-[1440px] py-12 lg:py-16">
         <p className="label flex flex-wrap justify-between gap-x-4 text-[15px] lg:text-[20px]">
           {p.top.map((t) => (
@@ -28,6 +29,7 @@ export function Poster() {
         <p className="font-display mt-10 text-[22px] lg:mt-20 lg:text-right lg:text-[32px]" style={{ fontWeight: 300 }}>
           {p.bottom}
         </p>
+        <Stories />
       </div>
     </section>
   )

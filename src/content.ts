@@ -203,6 +203,58 @@ export const copy = {
     lines: ['strong', 'stronger', 'strongest'],
     bottom: 'between stimulus & response is space to grow.',
   },
+  stories: {
+    eyebrow: ['client stories', '6 clients'],
+    headline: 'in their words',
+    line: 'What the people I train say, in their own words. Where a review is shortened, you see […].',
+    more: 'read all 6 stories',
+    less: 'show fewer',
+    /** Quotes are verbatim from Jaap's clients. "result" is the short ramped line above each quote. */
+    items: [
+      {
+        name: 'Riley',
+        focus: 'strength',
+        span: '10 months',
+        result: 'as strong as at 18',
+        quote: 'I was 44 years old and led a very sedentary life […]. 10 months later I am as strong as I was when I was 18 in the Australian Army. […] Training with Jaap has been an absolute delight.',
+      },
+      {
+        name: 'Kai Jules',
+        focus: 'strength',
+        span: '6.5 months',
+        result: 'pain gone, muscle on',
+        quote: "I came […] with a nagging shoulder injury and insecurity about my body. […] 6.5 months on I'm still here training with Jaap. With his knowledge and guidance, I've managed to eradicate my shoulder pain and gained significant muscle mass despite always thinking I was a hard gainer.",
+      },
+      {
+        name: 'Anderson Vila Nova',
+        focus: 'mobility',
+        span: '',
+        result: 'back to strength',
+        quote: "Jaap really educated me on how to deal with my shoulder problems through mobility exercises. In a short time we built a very strong basis with mobility so I'm now able to continue with my strength exercises. Jaap communicates well and is very clear on his professional approach. I felt confident that I was in good hands from the first day until the last.",
+      },
+      {
+        name: 'Ilana Bergstrom',
+        focus: 'mobility',
+        span: '5 sessions',
+        result: 'stronger shoulders',
+        quote: 'Five stars for Jaap who is a knowledgeable, patient, and enthusiastic trainer […]. Over the course of five sessions (plus lots of homework!) he greatly helped me improve my shoulder strength and mobility, which is exactly what I was hoping for.',
+      },
+      {
+        name: 'Eran Geva',
+        focus: 'strength',
+        span: '',
+        result: 'a plan that stays fresh',
+        quote: 'My experience working with Jaap has been outstanding. He understands my goals, keeps me accountable, and regularly refreshes my training plan every couple of weeks so things stay effective and motivating. […] Every session with him is challenging but fun thanks to his great personality and coaching style.',
+      },
+      {
+        name: 'Daniel Bell',
+        focus: 'strength',
+        span: '',
+        result: 'more muscle',
+        quote: 'Jaap has given me great programs to help me build muscle and guidance in good eating habits.',
+      },
+    ],
+  },
   faq: {
     eyebrow: ['faq', '5 questions'],
     headline: 'good to know',

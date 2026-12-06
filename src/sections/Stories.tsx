@@ -23,41 +23,43 @@ export function Stories({ poster }: { poster?: ReactNode }) {
   const [featured, ...rest] = c.items
   const [all, setAll] = useState(false)
   return (
-    <div id="stories" className="anchor">
-      <div className="lg:grid lg:grid-cols-12 lg:gap-6">
-        <div className="lg:col-span-3">
-          <Eyebrow parts={c.eyebrow} />
+    <div id="stories" className="anchor lg:grid lg:grid-cols-12 lg:gap-6">
+      {poster && (
+        <div className="mb-14 lg:col-span-4 lg:mb-0">
+          <div className="lg:sticky lg:top-[120px]">{poster}</div>
         </div>
-        <figure className="reveal-me mt-6 lg:col-span-8 lg:col-start-5 lg:mt-0">
-          <blockquote className="font-display text-[22px] leading-[1.3] lg:text-[30px]" style={{ fontWeight: 300 }}>
+      )}
+      <div className="lg:col-span-7 lg:col-start-6">
+        <Eyebrow parts={c.eyebrow} />
+        <figure className="reveal-me mt-6">
+          <blockquote className="font-display text-[22px] leading-[1.3] lg:text-[28px]" style={{ fontWeight: 300 }}>
             “{featured.quote}”
           </blockquote>
           <Caption s={featured} />
         </figure>
-      </div>
 
-      <div className="mt-12 grid gap-x-6 gap-y-10 md:grid-cols-2 lg:mt-16 lg:grid-cols-12">
-        {rest.map((s, n) => (
-          <figure
-            key={s.name}
-            className={`reveal-me border-t border-black/25 pt-5 lg:col-span-4 ${!all && n >= 2 ? 'hidden md:block' : ''}`}
-          >
-            <RampHeadline as="p" text={s.result} from={300} to={800} className="text-[22px]" />
-            <blockquote className="mt-3 text-[15px] text-black/80">“{s.quote}”</blockquote>
-            <Caption s={s} />
-          </figure>
-        ))}
+        <div className="mt-12 grid gap-x-6 gap-y-10 md:grid-cols-2 lg:mt-14">
+          {rest.map((s, n) => (
+            <figure
+              key={s.name}
+              className={`reveal-me border-t border-black/25 pt-5 ${!all && n >= 2 ? 'hidden md:block' : ''}`}
+            >
+              <RampHeadline as="p" text={s.result} from={300} to={800} className="text-[22px]" />
+              <blockquote className="mt-3 text-[15px] text-black/80">“{s.quote}”</blockquote>
+              <Caption s={s} />
+            </figure>
+          ))}
+        </div>
         {rest.length > 2 && (
           <button
             type="button"
             aria-expanded={all}
             onClick={() => setAll(!all)}
-            className="label -mt-4 min-h-[44px] justify-self-start text-[14px] underline underline-offset-4 md:hidden"
+            className="label mt-6 min-h-[44px] text-[14px] underline underline-offset-4 md:hidden"
           >
             {all ? c.less : c.more}
           </button>
         )}
-        {poster && <div className="mt-6 md:mt-0 md:self-end lg:col-span-4 lg:col-start-1 lg:row-start-2">{poster}</div>}
       </div>
     </div>
   )

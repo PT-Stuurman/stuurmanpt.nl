@@ -21,7 +21,7 @@ function Plate({ letter, light }: { letter: string; light?: boolean }) {
   return (
     <span
       aria-hidden="true"
-      className={`chamfer label flex h-10 w-10 shrink-0 items-center justify-center text-[20px] [--cut:10px] ${light ? 'text-black [--fill:var(--colour-white)]' : 'text-white [--fill:var(--colour-black)]'}`}
+      className={`chamfer label flex h-10 w-10 shrink-0 items-center justify-center text-[20px] [--cut:10px] ${light ? 'text-cobalt [--fill:var(--colour-white)]' : 'text-white [--fill:var(--colour-black)]'}`}
     >
       {letter}
     </span>
@@ -32,9 +32,9 @@ export function ThePlan() {
   const t = copy.thePlan
   return (
     <section id="how" aria-label="the stuurman plan" className="lg:bg-sand">
-      {/* Mobile: black half for strength, sage half for mobility (sized to their text). */}
+      {/* Mobile: cobalt half for strength, sage half for mobility (sized to their text). */}
       <div className="grid lg:hidden">
-        <div className="on-dark bg-black px-page py-12 text-white">
+        <div className="on-dark bg-cobalt px-page py-12 text-white">
           <Eyebrow parts={t.eyebrow} className="!opacity-80" />
           <RampHeadline text={t.headline} className="mt-4 text-[clamp(52px,15vw,64px)]" />
           <p className="label mt-3 text-[22px]">{t.subline}</p>
@@ -66,7 +66,7 @@ export function ThePlan() {
         <LogoPt className="mt-16 block h-auto w-full text-black" title="stuurman pt" />
 
         <div className="mt-10 grid gap-8 lg:mt-20 lg:grid-cols-2 lg:gap-6">
-          <div className="on-dark bg-black p-12 text-white">
+          <div className="on-dark bg-cobalt p-12 text-white">
             <div className="flex gap-4">
               <Plate letter="K" light />
               <p className="text-[15px] lg:text-[16px]">

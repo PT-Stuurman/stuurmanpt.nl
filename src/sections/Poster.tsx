@@ -7,7 +7,7 @@ import { Stories } from './Stories'
 export function Poster() {
   const p = copy.poster
   return (
-    <section aria-label="client stories: strong, stronger, strongest" className="bg-sand">
+    <section id="stories" aria-label="client stories: strong, stronger, strongest" className="anchor bg-sand">
       <div className="px-page mx-auto max-w-[1440px] py-14 lg:py-24">
         <Stories
           poster={

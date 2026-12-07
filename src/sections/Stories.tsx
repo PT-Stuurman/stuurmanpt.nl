@@ -71,7 +71,7 @@ export function Stories({ poster }: { poster?: ReactNode }) {
   const arrow = 'chamfer-line flex h-11 w-11 items-center justify-center text-[18px] [--cut:8px] [--fill:var(--colour-sand)] disabled:opacity-30'
 
   return (
-    <div id="stories" className="anchor lg:grid lg:grid-cols-12 lg:gap-6">
+    <div className="lg:grid lg:grid-cols-12 lg:gap-6">
       {poster && <div className="mb-14 lg:col-span-4 lg:mb-0 lg:self-center">{poster}</div>}
       <div className="min-w-0 lg:col-span-8 lg:col-start-5" role="region" aria-roledescription="carousel" aria-label="client stories">
         <div

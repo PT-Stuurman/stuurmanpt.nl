@@ -10,9 +10,11 @@ import { Intake } from './sections/Intake'
 import { Footer } from './sections/Footer'
 import { useEffect } from 'react'
 import { initMotion } from './motion'
+import { initTracking } from './track'
 
 export default function App() {
   useEffect(() => initMotion(), [])
+  useEffect(() => initTracking(), [])
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:p-3">

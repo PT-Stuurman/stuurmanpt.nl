@@ -1,5 +1,6 @@
 import Cal, { getCalApi } from '@calcom/embed-react'
 import { useEffect } from 'react'
+import { trackEvent } from '../track'
 
 /*
  * Brand colours for inside the Cal.com iframe. CSS variables can't cross into the iframe,
@@ -36,14 +37,17 @@ const vars = {
  */
 export default function Booking({ calLink }: { calLink: string }) {
   useEffect(() => {
-    getCalApi().then((cal) =>
+    getCalApi().then((cal) => {
       cal('ui', {
         theme: 'light',
         hideEventTypeDetails: true,
         layout: 'month_view',
         cssVarsPerTheme: { light: vars, dark: vars },
-      }),
-    )
+      })
+      // Funnel: calendar shown, booking done. No names or emails are sent.
+      cal('on', { action: 'linkReady', callback: () => trackEvent('calendar loaded') })
+      cal('on', { action: 'bookingSuccessfulV2', callback: () => trackEvent('intro booked') })
+    })
   }, [])
   return (
     <Cal

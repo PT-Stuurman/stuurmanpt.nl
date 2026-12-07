@@ -254,24 +254,36 @@ export const copy = {
     ],
   },
   faq: {
-    eyebrow: ['faq', '5 questions'],
+    eyebrow: ['faq', '8 questions'],
     headline: 'good to know',
     items: [
       {
+        q: "I've never lifted weights. Is this for me?",
+        a: 'Yes. I start where you are, not where the gym crowd is. I test your squat, your hinge, your push and your pull, then build you up step by step. No ego lifting, no random workouts.',
+      },
+      {
+        q: 'Why strength and mobility together?',
+        a: "Because one doesn't work without the other. Strength without range means working around a stiff hip or shoulder until something gives. Range without strength doesn't hold. So mobility isn't a separate stretching session with me: it's built into every workout, between the heavy sets.",
+      },
+      {
         q: 'I have an injury or pain. Can I still train?',
-        a: "Often, yes. Tell me about it at your free intro. I do a health check (PAR-Q+) with you before your first session, and sometimes I ask your GP first. Then I build your plan around what your body can do today.",
+        a: 'Often, yes. Tell me about it at your free intro. I do a health check (PAR-Q+) with you before your first session, and sometimes I ask your GP first. Then I build your plan around what your body can do today.',
       },
       {
         q: 'Am I too old or too unfit to start?',
-        a: "No. Your body responds to strength training at any age, and I'm in my fifties myself. I start from where you are now and build you up step by step.",
-      },
-      {
-        q: 'Where do I train?',
-        a: 'One on one at Iconic Studio, Visseringstraat 33 in Amsterdam West. Prefer training on your own? Online coaching gives you a plan in the app and a weekly check-in.',
+        a: "No. Your body responds to strength training at any age. I'm in my fifties myself and still getting stronger. We start from where you are now.",
       },
       {
         q: 'What happens at the free intro?',
-        a: "You meet me at the studio. I test your strength and mobility, ask about your goal and tell you which plan fits. It's free and you don't commit to anything.",
+        a: "We meet for 60 minutes at Iconic Studio in Amsterdam West. I test your strength and mobility, ask about your goal and tell you which plan fits. It's free and you don't commit to anything. Pick a time in the calendar below.",
+      },
+      {
+        q: 'Which plan fits me?',
+        a: 'Training 2 or more times a week gets you there fastest (€ 95 per session). Once a week works too (€ 105). Train with a partner or friend in a duo (€ 78,75 each), or train on your own with online coaching (€ 180 per 4 weeks). Not sure? We decide together at your intro.',
+      },
+      {
+        q: "How do I know I'm getting stronger?",
+        a: 'You see it in your numbers. I test where you stand at the start, you train with progressive load and I track your numbers, so you can see your progress week by week. And you feel it: on the stairs, with the bags, in your back.',
       },
       {
         q: 'How long do I commit, and can I cancel?',

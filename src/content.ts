@@ -138,27 +138,23 @@ export const copy = {
     /** Ramp headline kept to 4 words (brand rule: 2 to 5); the rest of the line sits underneath. */
     headline: 'a plan that grows',
     subline: 'with you, week by week.',
-    k: 'Strength first. Heavy where it counts, light where it can be. Every session builds on the last.',
-    m: 'Mobility too. Hips, back and shoulders that move with you, so strength works outside the studio. Two minutes per side, every day.',
+    k: 'Strength first. Heavy where it counts, light where it can be.',
+    m: 'Mobility too. Hips, back and shoulders that move with you.',
     strength: {
       headline: 'strength you can feel',
       paragraphs: [
-        "Strength isn't about the heaviest lift in the room. It's carrying the shopping up the stairs, picking up your kids and still having energy left. That's what I build with you.",
-        'I start with your goal and test where you stand: your squat, your hinge, your push and your pull. Then I know what to load and what to fix first.',
-        'Heavy where it counts, light where it can be. Every session builds on the last, so you feel it week by week.',
-        'No ego lifting, no random workouts. Just a plan that makes you stronger for the life you live.',
+        "Strength isn't the heaviest lift in the room. It's carrying the shopping upstairs, lifting your kids and still having energy left at the end of the day.",
+        'I test your squat, hinge, push and pull, so I know what to load and what to fix first. Every session builds on the last, so you feel it week by week.',
+        'No ego lifting, no random workouts. Just a plan that makes you stronger for the life you live, from your first session to the long run.',
       ],
     },
     /** Mobility approach, in jaap's own words, based on his betere mobiliteit course. */
     mobility: {
       headline: 'mobility you can use',
       paragraphs: [
-        "Mobility isn't something you stretch into. It's what you get when strength, control and range work together. Making you \"looser\" feels good for a day; building capacity lasts.",
-        "So I start with your goal: a deep squat, a pull-up, reaching overhead without that pinch in your shoulder. I test what that movement asks of you and find what's missing.",
-        'First you learn to own the range you already have, with active control, slow and fast, before you chase more.',
-        'Where you need more range, I build it with strength at the end of it: slow, loaded lengthening and holds, step by step.',
-        'And the movement you came for stays in your plan from day one. Lighter, smaller or at another angle, until you can do the real thing.',
-        'No quick fix, no magic foam roller. Just joints that do what you ask, for the long run.',
+        "Mobility isn't something you stretch into. It's strength, control and range working together. Feeling looser lasts a day; capacity stays.",
+        "I start with your goal, like a deep squat or reaching overhead without that pinch, and find what's missing. You learn to control the range you have, then build more with slow, loaded holds.",
+        'The movement you came for stays in your plan from day one, scaled until you can do the real thing. No quick fix, no magic foam roller.',
       ],
     },
   },

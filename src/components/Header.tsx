@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { ArrowIcon } from './ArrowIcon'
 import { LogoPt } from './Logo'
 import { ButtonLink } from './Button'
 import { contact, plans } from '../content'
@@ -133,7 +134,7 @@ export function Header() {
                   ) : (
                     <a href={it.href} onClick={close} className="label flex min-h-[52px] items-center justify-between text-[24px]">
                       <span>{it.label}</span>
-                      <span aria-hidden="true" className="font-ui text-[18px]">→</span>
+                      <ArrowIcon className="text-[18px]" />
                     </a>
                   )}
                   {hasSubs && isOpen && (
@@ -150,7 +151,7 @@ export function Header() {
                             className="flex min-h-[44px] items-center justify-between pl-4 text-[15px] text-white/85"
                           >
                             <span>{s.label}</span>
-                            <span aria-hidden="true">→</span>
+                            <ArrowIcon />
                           </a>
                         </li>
                       ))}

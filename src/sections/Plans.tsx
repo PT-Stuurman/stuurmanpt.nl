@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { ArrowIcon } from '../components/ArrowIcon'
 import { RampHeadline } from '../components/RampHeadline'
 import { Eyebrow } from '../components/Eyebrow'
 import { Button } from '../components/Button'
@@ -93,7 +94,7 @@ function Sheet({ plan, onClose }: { plan: Plan; onClose: () => void }) {
           variant="dark"
           full
           className="mb-2 mt-3"
-          icon={<span aria-hidden="true">→</span>}
+          icon={<ArrowIcon />}
           onClick={() => {
             onClose()
             choosePlan(plan.intake)
@@ -173,7 +174,7 @@ export function Plans() {
                         <span className="block text-[13px] text-black/60">{plan.sub}</span>
                       </span>
                       <span className="label whitespace-nowrap text-[18px]">{plan.price}</span>
-                      <span aria-hidden="true" className="text-[18px] transition-transform duration-200 group-hover:translate-x-1">›</span>
+                      <span aria-hidden="true" className="inline-flex text-[18px] transition-transform duration-200 group-hover:translate-x-1"><ArrowIcon dir="chevron" /></span>
                     </button>
                   </li>
                 )

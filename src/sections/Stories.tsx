@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { ArrowIcon } from '../components/ArrowIcon'
 import { RampHeadline } from '../components/RampHeadline'
 import { copy } from '../content'
 
@@ -87,10 +88,10 @@ export function Stories({ poster }: { poster?: ReactNode }) {
           </p>
           <div className="flex gap-2">
             <button type="button" aria-label="previous story" className={arrow} onClick={() => go(-1)} disabled={at <= 0}>
-              ←
+              <ArrowIcon dir="w" />
             </button>
             <button type="button" aria-label="next story" className={arrow} onClick={() => go(1)} disabled={end}>
-              →
+              <ArrowIcon />
             </button>
           </div>
         </div>

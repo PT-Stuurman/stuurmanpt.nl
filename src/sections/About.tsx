@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { ArrowIcon } from '../components/ArrowIcon'
 import { RampHeadline } from '../components/RampHeadline'
 import { Eyebrow } from '../components/Eyebrow'
 import { copy } from '../content'
@@ -56,7 +57,7 @@ export function About() {
             className="label mt-4 flex min-h-[44px] items-center gap-2 text-[16px]"
           >
             {more ? 'show less' : 'read my full story'}
-            <span aria-hidden="true" className={`transition-transform duration-200 ${more ? 'rotate-180' : ''}`}>↓</span>
+            <span aria-hidden="true" className={`inline-flex transition-transform duration-200 ${more ? 'rotate-180' : ''}`}><ArrowIcon dir="s" /></span>
           </button>
           <ButtonLink href="#intake" full className="mt-6 lg:w-auto">
             {f.story.cta}

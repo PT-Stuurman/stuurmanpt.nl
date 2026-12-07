@@ -1,4 +1,5 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react'
+import { ArrowIcon } from './ArrowIcon'
 
 type Variant = 'primary' | 'dark' | 'light' | 'line'
 
@@ -24,9 +25,9 @@ function classes(variant: Variant, full?: boolean, size: 'md' | 'lg' = 'lg') {
 export const Arrow = ({ dir = 'se' }: { dir?: 'se' | 'e' | 's' }) => (
   <span
     aria-hidden="true"
-    className={`font-ui font-medium transition-transform duration-200 ease-out ${dir === 'se' ? 'group-hover:translate-x-0.5 group-hover:translate-y-0.5' : dir === 'e' ? 'group-hover:translate-x-1' : 'group-hover:translate-y-1'}`}
+    className={`inline-flex transition-transform duration-200 ease-out ${dir === 'se' ? 'group-hover:translate-x-0.5 group-hover:translate-y-0.5' : dir === 'e' ? 'group-hover:translate-x-1' : 'group-hover:translate-y-1'}`}
   >
-    {dir === 'se' ? '↘' : dir === 'e' ? '→' : '↓'}
+    <ArrowIcon dir={dir} />
   </span>
 )
 

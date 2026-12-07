@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useId, useRef, useState, type ReactNode } from 'react'
+import { ArrowIcon } from '../components/ArrowIcon'
 import { RampHeadline } from '../components/RampHeadline'
 import { Eyebrow } from '../components/Eyebrow'
 import { Button } from '../components/Button'
@@ -360,7 +361,7 @@ export function Intake() {
 
                 <div className="mt-4 flex flex-col gap-3 lg:flex-row-reverse lg:justify-end">
                   {step < 3 ? (
-                    <Button type="submit" variant="dark" full className="lg:w-auto lg:min-w-[280px]" icon={<span aria-hidden="true">→</span>}>
+                    <Button type="submit" variant="dark" full className="lg:w-auto lg:min-w-[280px]" icon={<ArrowIcon />}>
                       {nextLabels[step]}
                     </Button>
                   ) : (
@@ -375,7 +376,7 @@ export function Intake() {
                   )}
                   {step > 0 && (
                     <button type="button" onClick={() => setStep((s) => s - 1)} className="label flex min-h-[44px] items-center gap-2 text-[16px] lg:mr-4">
-                      <span aria-hidden="true">←</span> back
+                      <ArrowIcon dir="w" /> back
                     </button>
                   )}
                 </div>

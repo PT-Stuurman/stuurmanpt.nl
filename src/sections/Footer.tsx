@@ -1,4 +1,5 @@
 import { LogoStacked } from '../components/Logo'
+import { ArrowIcon } from '../components/ArrowIcon'
 import { contact } from '../content'
 
 export function Footer() {
@@ -36,7 +37,7 @@ export function Footer() {
             {contact.city}
           </a>
           <a href="#intake" className="mt-3 inline-flex min-h-[32px] items-center text-sage hover:underline">
-            book your intro →
+            book your intro <ArrowIcon />
           </a>
         </div>
         <p className="text-[12px] text-white/55 lg:col-span-12 lg:mt-10 lg:border-t lg:border-white/15 lg:pt-6">

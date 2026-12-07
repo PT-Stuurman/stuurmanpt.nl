@@ -283,7 +283,7 @@ export const copy = {
       },
       {
         q: "How do I know I'm getting stronger?",
-        a: 'You see it in your numbers. I test where you stand at the start, you train with progressive load and I track your numbers, so you can see your progress week by week. And you feel it: on the stairs, with the bags, in your back.',
+        a: 'You see it and you feel it. I test where you stand at the start, you train with progressive load and I track your numbers, so you see your progress week by week. And you feel it on the stairs, with the bags, in your back.',
       },
       {
         q: 'How long do I commit, and can I cancel?',
